@@ -332,7 +332,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
                     alt={neighbourhood.hero.alt}
                     fill
                     sizes="(min-width: 1024px) 45vw, 100vw"
-                    className="object-cover transition-transform duration-[var(--duration-cinematic)] ease-[var(--ease-standard)] group-hover:scale-[1.04]"
+                    className="object-cover transition-transform duration-[var(--duration-normal)] ease-[var(--ease-entrance)] group-hover:scale-[1.025]"
                   />
                 </div>
 

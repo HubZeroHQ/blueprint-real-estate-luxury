@@ -16,7 +16,7 @@ It is demonstrated through **Velora Properties**, a small coastal residential de
 * A property portfolio organised by **transaction type** (for sale, seasonal) and by **location**, with filtering and a designed empty state.
 * **Neighbourhood guides** and **advisor profiles** that qualify a listing rather than merely surrounding it.
 * An editorial **journal** for market notes, buying guides and material studies.
-* A **signature 3D sequence** — one residence circled by a scroll-driven camera — with a complete static equivalent for reduced motion and lower-powered devices.
+* A **signature cinematic chapter** — six ideas moving through one pinned photographic field, with static editorial editions for handheld and reduced-motion contexts.
 * Real Estate **structured data** end to end: `RealEstateAgent`, `Residence`, `Offer`, `Place`, `Person`, `Article`, `FAQPage`, `BreadcrumbList` and `WebSite`.
 
 ---
@@ -62,7 +62,7 @@ src/
   components/
     layout/         Header, Footer, Page, Section, Container
     home/           Home-page movements: hero, chapter sequence, measures, testimonials
-    signature/      The scroll-driven 3D residence sequence and its scene
+    signature/      The architectural residence study
     residences/     Cards, filters, price and availability, shared collection page
     neighbourhoods/ Neighbourhood card
     advisors/       Advisor card

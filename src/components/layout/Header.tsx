@@ -167,31 +167,33 @@ export function Header() {
     <header
       data-surface={menuOpen ? "ink" : (material ?? "ink")}
       data-elevation={settled ? "settled" : "resting"}
-      className="fixed inset-x-0 top-0 z-[var(--z-fixed)] bg-transparent text-primary"
+      className="site-header pointer-events-none fixed inset-x-0 top-0 z-[var(--z-fixed)] bg-transparent text-primary"
     >
       <div
         ref={barRef}
         className={cn(
-          "relative z-[var(--z-modal)] flex items-center justify-between",
-          "px-6 md:px-10 lg:px-14",
-          "border-b transition-[background-color,border-color,padding] duration-[var(--duration-normal)] ease-[var(--ease-standard)]",
-          settled
-            ? "border-line bg-[color-mix(in_oklab,var(--surface)_86%,transparent)] py-4 backdrop-blur-xl"
-            : "border-transparent py-6 md:py-8"
+          "site-nav pointer-events-auto relative z-[var(--z-modal)] mx-auto mt-3 flex h-[4.75rem] items-center justify-between",
+          "w-[calc(100%-1.5rem)] max-w-[var(--container-width)] px-5 md:mt-5 md:w-[calc(100%-2.5rem)] md:px-7 lg:px-8"
         )}
       >
         <Link
           href="/"
           aria-label={`${site.name} — home`}
-          className="hover:opacity-70"
+          className="transition-opacity duration-[var(--duration-fast)] hover:opacity-80"
         >
           <Wordmark
-            height={settled ? "0.95rem" : "1.2rem"}
-            className="transition-[height,width] duration-[var(--duration-normal)] ease-[var(--ease-standard)]"
+            height="1.08rem"
+            className={cn(
+              "origin-left transition-transform duration-[var(--duration-normal)] ease-[var(--ease-standard)]",
+              settled ? "scale-[0.92]" : "scale-100"
+            )}
           />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-10 lg:flex">
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-9 lg:flex xl:gap-11"
+        >
           {navigation.map((item) => {
             const active = isActivePath(pathname, item.href, {
               exact: item.exact,
@@ -213,7 +215,7 @@ export function Header() {
                   aria-hidden
                   className={cn(
                     "absolute inset-x-0 bottom-0 h-px origin-left bg-accent",
-                    "transition-transform duration-[var(--duration-normal)] ease-[var(--ease-standard)]",
+                    "transition-transform duration-[var(--duration-fast)] ease-[var(--ease-entrance)]",
                     active ? "scale-x-100" : "scale-x-0"
                   )}
                 />
@@ -221,7 +223,12 @@ export function Header() {
             );
           })}
 
-          <Button href={primaryAction.href} variant="outline" size="sm">
+          <Button
+            href={primaryAction.href}
+            variant="outline"
+            size="sm"
+            className="bg-[color-mix(in_oklab,var(--surface)_14%,transparent)]"
+          >
             {primaryAction.label}
           </Button>
         </nav>
@@ -231,7 +238,7 @@ export function Header() {
           onClick={menuOpen ? closeMenu : openMenu}
           aria-expanded={menuOpen}
           aria-controls="primary-menu"
-          className="text-label uppercase text-primary lg:hidden"
+          className="px-2 py-2 text-label uppercase text-primary lg:hidden"
         >
           {menuOpen ? "Close" : "Menu"}
         </button>
@@ -244,8 +251,30 @@ export function Header() {
         data-menu
         data-surface="ink"
         aria-label="Menu"
-        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-surface p-0 text-primary"
+        className="pointer-events-auto fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-surface p-0 text-primary"
       >
+        <div className="fixed inset-x-0 top-0 z-10 mx-auto mt-3 flex h-[4.75rem] w-[calc(100%-1.5rem)] items-center justify-between rounded-[var(--radius-navigation)] border border-[var(--navigation-border)] bg-[var(--navigation-solid)] px-5 shadow-[var(--shadow-navigation)] md:mt-5 md:w-[calc(100%-2.5rem)] md:px-7">
+          <Link
+            href="/"
+            onClick={closeMenu}
+            aria-label={`${site.name} — home`}
+            className="transition-opacity duration-[var(--duration-fast)] hover:opacity-80"
+          >
+            <Wordmark height="1.08rem" />
+          </Link>
+
+          <form method="dialog">
+            <button
+              type="submit"
+              value="close"
+              onClick={closeMenu}
+              className="px-2 py-2 text-label uppercase text-primary"
+            >
+              Close
+            </button>
+          </form>
+        </div>
+
         <div
           onClick={followLink}
           className="flex min-h-full flex-col px-6 pb-14 pt-28 md:px-10"

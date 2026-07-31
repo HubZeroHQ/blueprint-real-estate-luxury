@@ -6,32 +6,35 @@ import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
-import { gsap } from "@/lib/gsap";
 import { chapters } from "@/content/home";
+import { gsap } from "@/lib/gsap";
 
 /**
- * The six chapters.
+ * The homepage's signature chapter.
  *
- * On a wide screen the chapters are read across rather than down: the section
- * holds still and the sequence travels sideways, which is what makes six
- * panels feel like one continuous argument instead of six stacked sections.
+ * On a wide screen, one photographic field holds while the visitor moves
+ * through the six ideas that define a house on this coast. The images change
+ * in place and the copy behaves like a sequence of architectural annotations,
+ * so the interaction reads as one sustained editorial argument rather than
+ * six pages stitched into a horizontal rail.
  *
- * On a handheld — and for anyone who has asked for reduced motion — the same
- * six panels are read as a vertical sequence with taller crops. That is not
- * the desktop layout collapsed; it is the composition a thumb-driven, single
- * column context actually wants, and it is why the horizontal treatment is
- * scoped by `gsap.matchMedia` rather than applied everywhere and hidden.
+ * Handheld and reduced-motion contexts receive a separate static edition.
+ * The architecture and reading order remain identical, while the composition
+ * becomes a deliberate vertical sequence with tall, immersive crops.
  */
 export function ChapterSequence() {
   const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLOListElement>(null);
-  const railRef = useRef<HTMLSpanElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
-    const track = trackRef.current;
+    const stage = stageRef.current;
+    const intro = introRef.current;
+    const progress = progressRef.current;
 
-    if (!section || !track) {
+    if (!section || !stage || !intro || !progress) {
       return;
     }
 
@@ -40,43 +43,122 @@ export function ChapterSequence() {
     media.add(
       "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
       () => {
-        const distance = () => track.scrollWidth - window.innerWidth;
+        const images = gsap.utils.toArray<HTMLElement>(
+          "[data-chapter-image]",
+          stage
+        );
+        const annotations = gsap.utils.toArray<HTMLElement>(
+          "[data-chapter-annotation]",
+          stage
+        );
 
-        const tween = gsap.to(track, {
-          x: () => -distance(),
-          ease: "none",
+        if (images.length === 0 || annotations.length === 0) {
+          return;
+        }
+
+        gsap.set(images, { opacity: 0, scale: 1.045 });
+        gsap.set(images[0], { opacity: 1 });
+        gsap.set(annotations, { opacity: 0, y: 18 });
+
+        const timeline = gsap.timeline({
+          defaults: { ease: "none" },
           scrollTrigger: {
             trigger: section,
             start: "top top",
-            end: () => `+=${distance()}`,
-            scrub: 1,
-            pin: true,
+            end: () => `+=${window.innerHeight * 4.6}`,
+            pin: stage,
+            scrub: 0.8,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
 
-        if (railRef.current) {
-          gsap.fromTo(
-            railRef.current,
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: section,
-                start: "top top",
-                end: () => `+=${distance()}`,
-                scrub: 1,
-                invalidateOnRefresh: true,
+        timeline.to(
+          intro,
+          {
+            opacity: 0,
+            y: -18,
+            duration: 0.36,
+            ease: "power2.inOut",
+          },
+          0.18
+        );
+
+        annotations.forEach((annotation, index) => {
+          const position = 0.62 + index;
+          const image = images[index];
+          const previousImage = images[index - 1];
+
+          if (previousImage) {
+            timeline.to(
+              previousImage,
+              {
+                opacity: 0,
+                duration: 0.42,
+                ease: "power1.inOut",
               },
-            }
+              position
+            );
+          }
+
+          timeline.to(
+            image,
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.92,
+            },
+            position
           );
-        }
+
+          timeline.to(
+            annotation,
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.28,
+              ease: "power2.out",
+            },
+            position + 0.08
+          );
+
+          if (index < annotations.length - 1) {
+            timeline.to(
+              annotation,
+              {
+                opacity: 0,
+                y: -14,
+                duration: 0.24,
+                ease: "power2.out",
+              },
+              position + 1.04
+            );
+          }
+        });
+
+        timeline.to({}, { duration: 0.5 });
+
+        const progressTween = gsap.fromTo(
+          progress,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: () => `+=${window.innerHeight * 4.6}`,
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
 
         return () => {
-          tween.scrollTrigger?.kill();
-          tween.kill();
+          progressTween.scrollTrigger?.kill();
+          progressTween.kill();
+          timeline.scrollTrigger?.kill();
+          timeline.kill();
         };
       }
     );
@@ -88,70 +170,125 @@ export function ChapterSequence() {
     <section
       ref={sectionRef}
       data-surface="ink"
-      className="flex flex-col overflow-hidden pt-[var(--space-section)] lg:h-[100svh] lg:pt-0"
+      className="relative overflow-hidden"
     >
-      <Container className="shrink-0 lg:pt-32">
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <div>
+      <div
+        ref={stageRef}
+        className="chapter-immersive relative h-[100dvh] overflow-hidden"
+      >
+        <div className="absolute inset-0">
+          {chapters.panels.map((panel, index) => (
+            <div
+              key={panel.id}
+              data-chapter-image
+              className={`absolute inset-0 will-change-[transform,opacity] ${
+                index === 0 ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <Image
+                src={panel.image.src}
+                alt={panel.image.alt}
+                fill
+                sizes="100vw"
+                className="object-cover"
+                style={{ objectPosition: panel.image.focalPoint }}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-r from-[color-mix(in_oklab,var(--palette-ink-950)_88%,transparent)] via-[color-mix(in_oklab,var(--palette-ink-950)_54%,transparent)] to-[color-mix(in_oklab,var(--palette-ink-950)_8%,transparent)]"
+        />
+
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-b from-[color-mix(in_oklab,var(--palette-ink-950)_24%,transparent)] via-transparent to-[color-mix(in_oklab,var(--palette-ink-950)_66%,transparent)]"
+        />
+
+        <Container className="relative flex h-full flex-col pb-10 pt-32">
+          <div ref={introRef} className="max-w-2xl">
             <Eyebrow rule>{chapters.eyebrow}</Eyebrow>
 
-            <Heading as="h2" size="title" className="mt-6 max-w-xl">
+            <Heading as="h2" size="title" className="mt-7 max-w-xl">
               {chapters.title}
             </Heading>
           </div>
 
-          <span
-            aria-hidden
-            className="relative hidden h-px w-56 bg-line-strong lg:block"
-          >
-            <span
-              ref={railRef}
-              className="absolute inset-y-0 left-0 w-full origin-left bg-accent"
-            />
-          </span>
-        </div>
-      </Container>
-
-      <div className="mt-16 min-h-0 flex-1 lg:mt-14">
-        <ol
-          ref={trackRef}
-          className="flex h-full flex-col lg:w-max lg:flex-row"
-        >
-          {chapters.panels.map((panel) => (
-            <li
-              key={panel.id}
-              className="flex shrink-0 flex-col lg:h-full lg:w-screen lg:flex-row lg:items-stretch"
-            >
-              <div className="flex flex-col justify-center px-6 pb-14 md:px-10 lg:w-[52%] lg:px-14 lg:pb-24 lg:pt-0">
-                <p className="text-label uppercase text-accent">
-                  {panel.index}
-                </p>
-
-                <Heading as="h3" size="heading" className="mt-6">
+          <ol className="relative mt-auto min-h-[17rem] max-w-2xl">
+            {chapters.panels.map((panel) => (
+              <li
+                key={panel.id}
+                data-chapter-annotation
+                className="absolute inset-x-0 bottom-0 opacity-0 will-change-[transform,opacity]"
+              >
+                <h3 className="text-label uppercase text-accent">
                   {panel.title}
-                </Heading>
+                </h3>
 
-                <p className="mt-4 font-display text-subheading font-light text-secondary">
+                <p className="mt-5 max-w-xl font-display text-[clamp(2.5rem,4.2vw,4.75rem)] font-light leading-[0.98] tracking-display text-primary">
                   {panel.lead}
                 </p>
 
-                <p className="mt-6 max-w-sm text-small leading-relaxed text-secondary">
+                <p className="mt-6 max-w-lg text-body leading-relaxed text-secondary">
                   {panel.body}
                 </p>
-              </div>
+              </li>
+            ))}
+          </ol>
 
-              <div className="relative aspect-4/5 w-full lg:aspect-auto lg:h-full lg:w-[48%]">
-                <Image
-                  src={panel.image.src}
-                  alt={panel.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 48vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </li>
-          ))}
-        </ol>
+          <span
+            aria-hidden
+            className="mt-9 block h-px max-w-2xl bg-line-strong"
+          >
+            <span
+              ref={progressRef}
+              className="block h-full w-full origin-left scale-x-0 bg-accent"
+            />
+          </span>
+        </Container>
+      </div>
+
+      <div className="chapter-static py-[var(--space-section)]">
+        <Container>
+          <div className="max-w-2xl">
+            <Eyebrow rule>{chapters.eyebrow}</Eyebrow>
+
+            <Heading as="h2" size="title" className="mt-7 max-w-xl">
+              {chapters.title}
+            </Heading>
+          </div>
+
+          <ol className="mt-16 grid gap-x-4 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+            {chapters.panels.map((panel) => (
+              <li key={panel.id}>
+                <div className="relative aspect-4/5 overflow-hidden bg-surface-sunken">
+                  <Image
+                    src={panel.image.src}
+                    alt={panel.image.alt}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                    style={{ objectPosition: panel.image.focalPoint }}
+                  />
+                </div>
+
+                <h3 className="mt-6 text-label uppercase text-accent">
+                  {panel.title}
+                </h3>
+
+                <p className="mt-4 font-display text-subheading font-light leading-snug text-primary">
+                  {panel.lead}
+                </p>
+
+                <p className="mt-4 max-w-sm text-small leading-relaxed text-secondary">
+                  {panel.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </Container>
       </div>
     </section>
   );

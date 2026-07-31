@@ -41,7 +41,7 @@ export function ArticleCard({
             alt={article.hero.alt}
             fill
             sizes={sizes}
-            className="object-cover transition-transform duration-[var(--duration-cinematic)] ease-[var(--ease-standard)] group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-[var(--duration-normal)] ease-[var(--ease-entrance)] group-hover:scale-[1.025]"
           />
         </div>
 
@@ -59,7 +59,7 @@ export function ArticleCard({
           <Heading
             as={headingLevel}
             size={emphasis === "feature" ? "heading" : "subheading"}
-            className="max-w-xl transition-colors duration-[var(--duration-fast)] group-hover:text-accent"
+            className="max-w-xl transition-colors duration-[var(--duration-fast)] group-hover:text-secondary"
           >
             {article.title}
           </Heading>

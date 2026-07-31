@@ -10,6 +10,8 @@ export interface ContentImage {
   src: string;
   /** Describes the subject, not the file. Never left empty. */
   alt: string;
+  /** Optional editorial crop for contexts that use `object-fit: cover`. */
+  focalPoint?: string;
 }
 
 /**

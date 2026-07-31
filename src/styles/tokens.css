@@ -90,6 +90,11 @@
   --control-solid-text: var(--palette-bone-50);
   --control-quiet-hover: color-mix(in oklab, var(--text-primary) 6%, transparent);
 
+  --navigation-glass: rgb(250 248 244 / 0.78);
+  --navigation-solid: rgb(250 248 244 / 0.96);
+  --navigation-border: rgb(11 11 10 / 0.12);
+  --navigation-highlight: rgb(255 255 255 / 0.64);
+
   /* ---------------------------------------------------------------------
    * 3. System
    * ------------------------------------------------------------------- */
@@ -103,11 +108,13 @@
   --radius-sm: 0;
   --radius-md: 0;
   --radius-lg: 0;
+  --radius-control: 0.25rem;
+  --radius-navigation: 0.875rem;
 
   /* Layout */
   --container-width: 84rem;
   --container-narrow: 52rem;
-  --header-height: 5.25rem;
+  --header-height: 7rem;
 
   /*
    * Spacing Language — generous by default.
@@ -155,7 +162,7 @@
    */
   --duration-instant: 120ms;
   --duration-fast: 260ms;
-  --duration-normal: 520ms;
+  --duration-normal: 480ms;
   --duration-slow: 900ms;
   --duration-cinematic: 1600ms;
 
@@ -169,6 +176,7 @@
    * genuinely detach from the page. Nothing else may use it.
    */
   --shadow-detached: 0 2rem 5rem -1.5rem rgb(11 11 10 / 0.3);
+  --shadow-navigation: 0 1.5rem 4rem -2.25rem rgb(11 11 10 / 0.42);
 
   /*
    * Z-Index Scale — the layering vocabulary inherited from Blueprint Base.
@@ -214,6 +222,11 @@
   --control-solid-hover: var(--palette-bone-300);
   --control-solid-text: var(--palette-ink-950);
   --control-quiet-hover: color-mix(in oklab, var(--text-primary) 10%, transparent);
+
+  --navigation-glass: rgb(18 18 17 / 0.66);
+  --navigation-solid: rgb(18 18 17 / 0.94);
+  --navigation-border: rgb(250 248 244 / 0.16);
+  --navigation-highlight: rgb(255 255 255 / 0.13);
 }
 
 [data-surface="bone"] {
@@ -239,4 +252,9 @@
   --control-solid-hover: var(--palette-ink-700);
   --control-solid-text: var(--palette-bone-50);
   --control-quiet-hover: color-mix(in oklab, var(--text-primary) 6%, transparent);
+
+  --navigation-glass: rgb(250 248 244 / 0.78);
+  --navigation-solid: rgb(250 248 244 / 0.96);
+  --navigation-border: rgb(11 11 10 / 0.12);
+  --navigation-highlight: rgb(255 255 255 / 0.64);
 }

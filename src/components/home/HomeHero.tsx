@@ -24,7 +24,6 @@ import { hero } from "@/content/home";
 export function HomeHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
-  const cueRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -47,16 +46,6 @@ export function HomeHero() {
         },
       });
 
-      gsap.to(cueRef.current, {
-        autoAlpha: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "18% top",
-          scrub: true,
-        },
-      });
     });
 
     return () => media.revert();
@@ -66,7 +55,7 @@ export function HomeHero() {
     <section
       ref={sectionRef}
       data-surface="ink"
-      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden"
+      className="relative flex min-h-[100dvh] flex-col justify-end overflow-hidden"
     >
       <div ref={mediaRef} data-hero-media className="absolute inset-0">
         <Image
@@ -81,12 +70,19 @@ export function HomeHero() {
 
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-b from-[color-mix(in_oklab,var(--palette-ink-950)_55%,transparent)] via-[color-mix(in_oklab,var(--palette-ink-950)_18%,transparent)] to-[color-mix(in_oklab,var(--palette-ink-950)_88%,transparent)]"
+        className="absolute inset-0 bg-gradient-to-b from-[color-mix(in_oklab,var(--palette-ink-950)_30%,transparent)] via-[color-mix(in_oklab,var(--palette-ink-950)_8%,transparent)] to-[color-mix(in_oklab,var(--palette-ink-950)_88%,transparent)]"
       />
 
-      <Container className="relative pb-24 pt-40 md:pb-28">
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-gradient-to-r from-[color-mix(in_oklab,var(--palette-ink-950)_42%,transparent)] via-[color-mix(in_oklab,var(--palette-ink-950)_10%,transparent)] to-transparent"
+      />
+
+      <Container className="relative pb-20 pt-36 md:pb-24">
         <div data-hero-follow style={{ "--index": 0 } as CSSProperties}>
-          <Eyebrow rule>{hero.eyebrow}</Eyebrow>
+          <Eyebrow rule className="text-primary/70">
+            {hero.eyebrow}
+          </Eyebrow>
         </div>
 
         <Heading as="h1" size="hero" className="mt-8 max-w-5xl">
@@ -104,7 +100,7 @@ export function HomeHero() {
         <p
           data-hero-follow
           style={{ "--index": 1 } as CSSProperties}
-          className="mt-10 max-w-lg text-lead font-light leading-relaxed text-secondary"
+          className="mt-10 max-w-lg text-lead font-light leading-relaxed text-primary/78"
         >
           {hero.lead}
         </p>
@@ -112,7 +108,7 @@ export function HomeHero() {
         <div
           data-hero-follow
           style={{ "--index": 2 } as CSSProperties}
-          className="mt-12 flex flex-wrap items-center gap-4"
+          className="mt-12 flex flex-wrap items-center gap-3"
         >
           <Magnetic>
             <Button href={hero.primaryAction.href}>
@@ -126,14 +122,6 @@ export function HomeHero() {
         </div>
       </Container>
 
-      <div
-        ref={cueRef}
-        className="pointer-events-none absolute inset-x-0 bottom-6 hidden justify-center md:flex"
-      >
-        <span className="text-label uppercase text-muted">
-          {hero.scrollCue}
-        </span>
-      </div>
     </section>
   );
 }

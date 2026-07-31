@@ -6,9 +6,10 @@ import { cn } from "@/utils/cn";
 
 const button = cva(
   [
-    "inline-flex items-center justify-center gap-3",
-    "text-label uppercase",
-    "border transition-colors",
+    "inline-flex min-h-11 items-center justify-center gap-3 whitespace-nowrap",
+    "rounded-[var(--radius-control)] border text-label uppercase",
+    "transition-[color,background-color,border-color,transform] duration-[var(--duration-fast)] ease-[var(--ease-entrance)]",
+    "active:scale-[0.98] motion-reduce:active:scale-100",
     "disabled:pointer-events-none disabled:opacity-40",
   ],
   {
@@ -25,8 +26,8 @@ const button = cva(
           "border-transparent bg-transparent text-secondary hover:bg-control-quiet-hover hover:text-primary",
       },
       size: {
-        md: "px-8 py-4",
-        sm: "px-5 py-3",
+        md: "px-7 py-3.5",
+        sm: "min-h-10 px-5 py-2.5",
       },
     },
     defaultVariants: {
