@@ -1,7 +1,30 @@
 {
-  "name": "blueprint-base",
-  "version": "0.1.0",
+  "name": "blueprint-real-estate-luxury",
+  "version": "1.0.0",
   "private": true,
+  "description": "A HubZero Focused Blueprint pairing the Real Estate architecture with the Luxury design language, demonstrated through Velora Properties, a fictional coastal residential developer.",
+  "keywords": [
+    "hubzero",
+    "blueprint",
+    "real-estate",
+    "luxury",
+    "nextjs",
+    "react-three-fiber",
+    "gsap"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "HubZero",
+    "url": "https://hubzero.in"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HubZeroHQ/blueprint-real-estate-luxury.git"
+  },
+  "homepage": "https://github.com/HubZeroHQ/blueprint-real-estate-luxury#readme",
+  "bugs": {
+    "url": "https://github.com/HubZeroHQ/blueprint-real-estate-luxury/issues"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,12 +33,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "gsap": "^3.15.0",
     "next": "16.2.10",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "tailwind-merge": "^3.6.0",
+    "three": "^0.185.1",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -24,6 +51,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.185.1",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
     "tailwindcss": "^4",

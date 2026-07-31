@@ -5,7 +5,9 @@ import { cn } from "@/utils/cn";
 const containerSizes = {
   // Page-width shell, driven by the shared --container-width token.
   default: "max-w-[var(--container-width)]",
-  // Readable line-length for long-form content (blog, docs, legal, editorial).
+  // A narrower measure for editorial passages set against generous margins.
+  narrow: "max-w-[var(--container-narrow)]",
+  // Readable line-length for long-form content (journal, legal).
   text: "max-w-prose",
 } as const;
 
@@ -22,7 +24,7 @@ export function Container({
   return (
     <div
       className={cn(
-        "mx-auto w-full px-6 lg:px-8",
+        "mx-auto w-full px-6 md:px-10 lg:px-14",
         containerSizes[size],
         className
       )}

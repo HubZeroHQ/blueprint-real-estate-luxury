@@ -1,32 +1,169 @@
+/*
+ * Velora Properties — Luxury design tokens.
+ *
+ * Every visual decision in this blueprint resolves to a token declared here.
+ * Components never hardcode a colour, a radius, a duration, or an easing
+ * curve; they reference the semantic layer below, so the entire design
+ * language can be re-tuned from one file.
+ *
+ * The system has three layers:
+ *
+ *   1. Palette   — the raw material. Named for what it is.
+ *   2. Semantic  — the role each material plays. Named for what it does.
+ *   3. System    — typography, spacing, motion, elevation, layering.
+ *
+ * The semantic layer is redeclared per surface theme below, which is how a
+ * single component renders correctly on both ink and bone without knowing
+ * which surface it was placed on.
+ */
+
 :root {
-  /* Radius */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
+  /* ---------------------------------------------------------------------
+   * 1. Palette
+   *
+   * Two materials and one accent. Luxury earns richness through restraint,
+   * so the palette is deliberately shorter than a commercial interface's:
+   * a warm near-black quarried from charcoal, a warm paper white, and a
+   * single low-chroma brass used only at hairline scale.
+   * ------------------------------------------------------------------- */
+
+  --palette-ink-950: #0b0b0a;
+  --palette-ink-900: #121211;
+  --palette-ink-800: #1b1b19;
+  --palette-ink-700: #262523;
+  --palette-ink-600: #3a3835;
+
+  --palette-bone-50: #faf8f4;
+  --palette-bone-100: #f3f0ea;
+  --palette-bone-200: #e8e3d9;
+  --palette-bone-300: #d8d2c5;
+
+  --palette-stone-400: #a9a297;
+  --palette-stone-500: #857e73;
+  --palette-stone-600: #635d54;
+
+  --palette-brass-400: #c2a578;
+  --palette-brass-500: #a9885a;
+  --palette-brass-600: #7d6440;
+
+  /* ---------------------------------------------------------------------
+   * 2. Semantic — bone surface is the editorial default
+   * ------------------------------------------------------------------- */
+
+  --surface: var(--palette-bone-100);
+  --surface-raised: var(--palette-bone-50);
+  --surface-sunken: var(--palette-bone-200);
+  --surface-inverse: var(--palette-ink-900);
+
+  --text-primary: var(--palette-ink-900);
+  --text-secondary: var(--palette-stone-600);
+  --text-muted: var(--palette-stone-500);
+  --text-inverse: var(--palette-bone-100);
+
+  --accent: var(--palette-brass-600);
+  --accent-contrast: var(--palette-bone-50);
+
+  /*
+   * Hairlines are an alpha over the surface's own text colour, so a border
+   * is always a tint of the type it separates rather than a foreign grey.
+   * Border Language: thin, low-contrast, imperceptible until looked for.
+   */
+  --line: color-mix(in oklab, var(--text-primary) 14%, transparent);
+  --line-strong: color-mix(in oklab, var(--text-primary) 26%, transparent);
+
+  --focus-ring: var(--palette-ink-900);
+
+  /*
+   * Interactive materials. A solid control is a block of the surface's own
+   * ink; its hover state softens the material rather than changing hue,
+   * which is what keeps feedback quiet at every point of contact.
+   */
+  --control-solid: var(--palette-ink-900);
+  --control-solid-hover: var(--palette-ink-700);
+  --control-solid-text: var(--palette-bone-50);
+  --control-quiet-hover: color-mix(in oklab, var(--text-primary) 6%, transparent);
+
+  /* ---------------------------------------------------------------------
+   * 3. System
+   * ------------------------------------------------------------------- */
+
+  /*
+   * Corner Language — sharp.
+   * Architecture is drawn with a straight edge; so is this interface. The
+   * radius tokens remain declared so primitives inherited from Blueprint
+   * Base resolve to the blueprint's choice rather than a default radius.
+   */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
 
   /* Layout */
-  --container-width: 80rem;
+  --container-width: 84rem;
+  --container-narrow: 52rem;
+  --header-height: 5.25rem;
 
   /*
-   * Motion
-   * Neutral defaults every design language can override. Duration/easing
-   * values express restraint and system-like precision; a design language
-   * that wants bounce, overshoot, or a different pace should override these
-   * rather than hardcode motion values inside components.
+   * Spacing Language — generous by default.
+   * Section rhythm is one decision applied everywhere, so no page can
+   * quietly compress itself to fit more above the fold.
    */
-  --duration-instant: 100ms;
-  --duration-fast: 150ms;
-  --duration-normal: 250ms;
-  --duration-slow: 400ms;
-
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --space-section: clamp(6rem, 12vw, 13rem);
+  --space-section-tight: clamp(4rem, 7vw, 7rem);
+  --space-block: clamp(2.5rem, 4vw, 4.5rem);
 
   /*
-   * Z-Index Scale
-   * A shared layering vocabulary so drawers, overlays, and floating
-   * navigation don't accumulate ad hoc z-index values per component.
+   * Typography Language.
+   * One display serif given unusual room to breathe, one quiet geometric
+   * sans for everything that must simply be read. Sizes are fluid so the
+   * ratio between display and body holds at every viewport rather than
+   * snapping at breakpoints.
+   */
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+
+  --text-hero: clamp(3.25rem, 10.5vw, 9.5rem);
+  --text-display: clamp(2.75rem, 6.5vw, 5.5rem);
+  --text-title: clamp(2rem, 4.2vw, 3.5rem);
+  --text-heading: clamp(1.5rem, 2.4vw, 2.25rem);
+  --text-subheading: clamp(1.175rem, 1.5vw, 1.5rem);
+  --text-lead: clamp(1.075rem, 1.35vw, 1.375rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --text-label: 0.6875rem;
+
+  --tracking-hero: -0.03em;
+  --tracking-display: -0.02em;
+  --tracking-label: 0.26em;
+
+  --leading-display: 0.95;
+  --leading-title: 1.08;
+  --leading-body: 1.75;
+
+  /*
+   * Motion Language — unhurried, symmetrical, never elastic.
+   * Durations run longer than a typical interface because the brand should
+   * move like a well-made mechanism rather than like software. Easing is
+   * balanced in and out; nothing overshoots and nothing bounces.
+   */
+  --duration-instant: 120ms;
+  --duration-fast: 260ms;
+  --duration-normal: 520ms;
+  --duration-slow: 900ms;
+  --duration-cinematic: 1600ms;
+
+  --ease-standard: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-entrance: cubic-bezier(0.22, 0.61, 0.24, 1);
+  --ease-exit: cubic-bezier(0.62, 0, 0.78, 0.35);
+
+  /*
+   * Shadow Language — elevation comes from space and material contrast.
+   * Exactly one shadow exists, reserved for the single surface that must
+   * genuinely detach from the page. Nothing else may use it.
+   */
+  --shadow-detached: 0 2rem 5rem -1.5rem rgb(11 11 10 / 0.3);
+
+  /*
+   * Z-Index Scale — the layering vocabulary inherited from Blueprint Base.
    */
   --z-dropdown: 1000;
   --z-sticky: 1100;
@@ -36,4 +173,62 @@
   --z-popover: 1500;
   --z-toast: 1600;
   --z-tooltip: 1700;
+}
+
+/*
+ * Surface themes.
+ *
+ * A section declares which material it is made of; everything inside it
+ * resolves its colours from that declaration. This is what lets a card, a
+ * button, or a reveal be dropped onto either surface without a single
+ * conditional in its implementation.
+ */
+[data-surface="ink"] {
+  --surface: var(--palette-ink-900);
+  --surface-raised: var(--palette-ink-800);
+  --surface-sunken: var(--palette-ink-950);
+  --surface-inverse: var(--palette-bone-100);
+
+  --text-primary: var(--palette-bone-100);
+  --text-secondary: var(--palette-stone-400);
+  --text-muted: var(--palette-stone-500);
+  --text-inverse: var(--palette-ink-900);
+
+  --accent: var(--palette-brass-400);
+  --accent-contrast: var(--palette-ink-950);
+
+  --line: color-mix(in oklab, var(--text-primary) 16%, transparent);
+  --line-strong: color-mix(in oklab, var(--text-primary) 32%, transparent);
+
+  --focus-ring: var(--palette-bone-100);
+
+  --control-solid: var(--palette-bone-100);
+  --control-solid-hover: var(--palette-bone-300);
+  --control-solid-text: var(--palette-ink-950);
+  --control-quiet-hover: color-mix(in oklab, var(--text-primary) 10%, transparent);
+}
+
+[data-surface="bone"] {
+  --surface: var(--palette-bone-100);
+  --surface-raised: var(--palette-bone-50);
+  --surface-sunken: var(--palette-bone-200);
+  --surface-inverse: var(--palette-ink-900);
+
+  --text-primary: var(--palette-ink-900);
+  --text-secondary: var(--palette-stone-600);
+  --text-muted: var(--palette-stone-500);
+  --text-inverse: var(--palette-bone-100);
+
+  --accent: var(--palette-brass-600);
+  --accent-contrast: var(--palette-bone-50);
+
+  --line: color-mix(in oklab, var(--text-primary) 14%, transparent);
+  --line-strong: color-mix(in oklab, var(--text-primary) 26%, transparent);
+
+  --focus-ring: var(--palette-ink-900);
+
+  --control-solid: var(--palette-ink-900);
+  --control-solid-hover: var(--palette-ink-700);
+  --control-solid-text: var(--palette-bone-50);
+  --control-quiet-hover: color-mix(in oklab, var(--text-primary) 6%, transparent);
 }

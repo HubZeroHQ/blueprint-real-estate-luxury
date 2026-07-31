@@ -1,7 +1,7 @@
 import { site } from "@/config/site";
 
 export const seoDefaults = {
-  title: site.name,
+  title: `${site.name} — ${site.tagline}`,
 
   description: site.description,
 
@@ -9,11 +9,16 @@ export const seoDefaults = {
 
   url: site.url,
 
-  locale: "en_US",
+  locale: site.editorial.openGraphLocale,
 
   type: "website",
 
   twitterCard: "summary_large_image",
+
+  /** Raster share image, so every social platform can render it. */
+  image: site.brand.openGraph,
+
+  imageAlt: `${site.name} — ${site.tagline}`,
 
   robots: {
     index: true,

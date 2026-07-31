@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 736 108" width="736" height="108" role="img" aria-label="Velora Properties">
+  <title>Velora Properties</title>
+  <!--
+    The Velora lockup: the mark, then the name.
+
+    The logotype is drawn rather than set. Every letter is built from the same
+    monoline geometry as the mark — one stroke weight, circular bowls, flat
+    terminals — so the wordmark and the symbol are the same object at two
+    scales rather than a symbol placed next to a typeface. The O is a true
+    circle, which is what ties the name back to the aperture in the mark.
+
+    Tracking is wide and even, in the manner of a building's lettering rather
+    than a page's.
+  -->
+  <g fill="none" stroke="#000000" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter">
+    <!-- Mark -->
+    <circle cx="54" cy="54" r="40" />
+    <path d="M4 70 H104" />
+
+    <!-- V -->
+    <path d="M158 4 L194 104 L230 4" />
+
+    <!-- E -->
+    <path d="M258 4 V104 H316 M258 4 H316 M258 54 H306" />
+
+    <!-- L -->
+    <path d="M344 4 V104 H402" />
+
+    <!-- O -->
+    <circle cx="480" cy="54" r="50" />
+
+    <!-- R -->
+    <path d="M558 4 V104 M558 4 H594 A26 26 0 0 1 594 56 H558 M590 56 L624 104" />
+
+    <!-- A -->
+    <path d="M652 104 L692 4 L732 104 M668 69 H716" />
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="Velora Properties">
+  <title>Velora Properties</title>
+  <!--
+    The Velora mark: a horizon seen through an aperture.
+
+    A ring and a rule, drawn at one weight, in one colour. The rule sits below
+    centre so the shape reads as a landscape rather than as a bisected circle,
+    and it runs past the ring on both sides because a horizon does not stop at
+    the edge of what you are looking through.
+
+    Monoline and monochrome by design — it is tinted at the point of use
+    rather than shipped in light and dark variants that could fall out of step.
+  -->
+  <g fill="none" stroke="#000000" stroke-width="8" stroke-linecap="butt">
+    <circle cx="54" cy="54" r="40" />
+    <path d="M4 70 H104" />
+  </g>
+</svg>

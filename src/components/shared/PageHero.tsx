@@ -1,0 +1,95 @@
+import type { ReactNode } from "react";
+import Image from "next/image";
+
+import { Container } from "@/components/layout/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Heading } from "@/components/ui/Heading";
+import { Reveal } from "@/components/shared/Reveal";
+import { Breadcrumbs, type Breadcrumb } from "@/components/shared/Breadcrumbs";
+import type { ContentImage } from "@/types/content";
+import { cn } from "@/utils/cn";
+
+interface PageHeroProps {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  media?: ContentImage;
+  breadcrumbs?: Breadcrumb[];
+  /** Rendered beneath the lead: actions, key facts, or a filter summary. */
+  children?: ReactNode;
+  /** Compact is used where the page's own content should begin sooner. */
+  size?: "default" | "compact";
+}
+
+/**
+ * Every route in this blueprint opens on ink.
+ *
+ * That is a design convention rather than a coincidence: it gives the site a
+ * consistent first beat, it lets each page state what it is before it starts
+ * proving it, and it is why the floating navigation can resolve its colour
+ * instantly on load rather than guessing during hydration.
+ */
+export function PageHero({
+  eyebrow,
+  title,
+  lead,
+  media,
+  breadcrumbs = [],
+  children,
+  size = "default",
+}: PageHeroProps) {
+  return (
+    <section
+      data-surface="ink"
+      className={cn(
+        "relative flex flex-col justify-end overflow-hidden",
+        size === "default"
+          ? "min-h-[72svh] pb-[var(--space-section-tight)] pt-40 md:pt-48"
+          : "pb-[var(--space-section-tight)] pt-40 md:pt-44"
+      )}
+    >
+      {media ? (
+        <>
+          <Image
+            src={media.src}
+            alt={media.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[color-mix(in_oklab,var(--palette-ink-950)_58%,transparent)]"
+          />
+
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-t from-[color-mix(in_oklab,var(--palette-ink-950)_84%,transparent)] to-transparent"
+          />
+        </>
+      ) : null}
+
+      <Container className="relative">
+        <Breadcrumbs items={breadcrumbs} className="mb-10" />
+
+        <Reveal>
+          {eyebrow ? <Eyebrow rule>{eyebrow}</Eyebrow> : null}
+
+          <Heading as="h1" size="display" className="mt-7 max-w-4xl">
+            {title}
+          </Heading>
+
+          {lead ? (
+            <p className="mt-8 max-w-xl text-lead font-light leading-relaxed text-secondary">
+              {lead}
+            </p>
+          ) : null}
+        </Reveal>
+
+        {children ? <div className="mt-12">{children}</div> : null}
+      </Container>
+    </section>
+  );
+}

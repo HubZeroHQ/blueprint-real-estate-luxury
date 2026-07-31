@@ -1,6 +1,61 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 
+/*
+ * Tailwind theme bridge.
+ *
+ * Utilities are generated from the semantic layer, not the palette, so
+ * `bg-surface` or `text-secondary` resolve differently inside an ink section
+ * than inside a bone one without any component needing to know the
+ * difference. The palette itself is deliberately not exposed as utilities —
+ * reaching for a raw colour is how a design system loses its meaning.
+ */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-inverse: var(--surface-inverse);
+
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-inverse: var(--text-inverse);
+
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-control-solid: var(--control-solid);
+  --color-control-solid-hover: var(--control-solid-hover);
+  --color-control-solid-text: var(--control-solid-text);
+  --color-control-quiet-hover: var(--control-quiet-hover);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+
+  --text-hero: var(--text-hero);
+  --text-display: var(--text-display);
+  --text-title: var(--text-title);
+  --text-heading: var(--text-heading);
+  --text-subheading: var(--text-subheading);
+  --text-lead: var(--text-lead);
+  --text-body: var(--text-body);
+  --text-small: var(--text-small);
+  --text-label: var(--text-label);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+
+  --shadow-detached: var(--shadow-detached);
+
+  --ease-standard: var(--ease-standard);
+  --ease-entrance: var(--ease-entrance);
+  --ease-exit: var(--ease-exit);
+}
+
 *,
 *::before,
 *::after {
@@ -10,21 +65,258 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  /* Anchored sections clear the floating navigation rather than hiding beneath it. */
+  scroll-padding-top: var(--header-height);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   overflow-x: clip;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 300;
+  line-height: var(--leading-body);
+  letter-spacing: 0.005em;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/*
+ * A surface owns its own background and text colour. Declaring that here
+ * means `data-surface` is the only thing a section needs in order to be
+ * correctly themed — there is no paired background utility to forget.
+ */
+[data-surface] {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+::selection {
+  background-color: var(--text-primary);
+  color: var(--surface);
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 4px;
 }
 
+/*
+ * Interaction Language.
+ *
+ * Feedback is a quiet shift in tone or weight, never a colour inversion or an
+ * aggressive scale transform. Declaring the transition here rather than
+ * per-component guarantees every interactive surface shares one pace.
+ */
+a,
+button {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+/*
+ * Reveal choreography.
+ *
+ * Blueprint Base's Reveal primitive only reports state; the movement itself
+ * is a Motion Language decision and belongs here. Each variant expresses one
+ * idea — material settling into place — at a different scale:
+ *
+ *   rise  (default) — text and content blocks lift into position
+ *   mask            — imagery is uncovered rather than faded in
+ *   line            — a hairline is drawn from its origin
+ *   fade            — used where movement would compete with adjacent motion
+ *
+ * `--reveal-delay` lets a parent stagger its children without any component
+ * computing timing in JavaScript.
+ */
+[data-reveal] {
+  --reveal-delay: 0ms;
+
+  transition-property: opacity, transform, clip-path;
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--ease-entrance);
+  transition-delay: var(--reveal-delay);
+}
+
+[data-reveal][data-state="hidden"] {
+  opacity: 0;
+  transform: translate3d(0, 1.75rem, 0);
+}
+
+[data-reveal][data-state="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-reveal][data-motion="fade"][data-state="hidden"] {
+  transform: none;
+}
+
+[data-reveal][data-motion="mask"] {
+  transition-duration: var(--duration-cinematic);
+}
+
+[data-reveal][data-motion="mask"][data-state="hidden"] {
+  opacity: 1;
+  transform: scale(1.06);
+  clip-path: inset(0 0 100% 0);
+}
+
+[data-reveal][data-motion="mask"][data-state="visible"] {
+  transform: scale(1);
+  clip-path: inset(0 0 0 0);
+}
+
+[data-reveal][data-motion="line"][data-state="hidden"] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+[data-reveal][data-motion="line"][data-state="visible"] {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/*
+ * The opening frame.
+ *
+ * The hero is above the fold, so its entrance cannot wait for an intersection
+ * observer — it plays once, on load, as a piece of camerawork: the image
+ * settles out of a slow push-in while the title lines arrive in reading
+ * order. Nothing repeats and nothing loops.
+ */
+[data-hero-media] {
+  animation: velora-hero-media 2.6s var(--ease-entrance) both;
+}
+
+[data-hero-line] {
+  display: block;
+  animation: velora-hero-line var(--duration-cinematic) var(--ease-entrance) both;
+  animation-delay: calc(160ms + var(--index, 0) * 140ms);
+}
+
+[data-hero-follow] {
+  animation: velora-hero-line var(--duration-cinematic) var(--ease-entrance) both;
+  animation-delay: calc(520ms + var(--index, 0) * 120ms);
+}
+
+@keyframes velora-hero-media {
+  from {
+    opacity: 0.4;
+    transform: scale(1.09);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes velora-hero-line {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.4em, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * The loading hairline. The one piece of motion in the blueprint that repeats,
+ * because it reports an ongoing state rather than a completed transition.
+ */
+[data-loading-bar] {
+  animation: velora-loading 1.8s var(--ease-standard) infinite;
+}
+
+@keyframes velora-loading {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/*
+ * Navigation drawer.
+ *
+ * A native modal dialog has no transition of its own because it toggles
+ * `display`. `allow-discrete` plus `@starting-style` gives the panel and its
+ * backdrop the same unhurried fade as the rest of the interface, and
+ * browsers without that support simply show it immediately — a degradation
+ * in polish, never in function.
+ */
+dialog[data-menu],
+dialog[data-menu]::backdrop {
+  opacity: 0;
+  transition-property: opacity, display, overlay;
+  transition-duration: var(--duration-normal);
+  transition-timing-function: var(--ease-standard);
+  transition-behavior: allow-discrete;
+}
+
+dialog[data-menu][open],
+dialog[data-menu][open]::backdrop {
+  opacity: 1;
+}
+
+dialog[data-menu]::backdrop {
+  background-color: color-mix(in oklab, var(--palette-ink-950) 76%, transparent);
+}
+
+@starting-style {
+  dialog[data-menu][open],
+  dialog[data-menu][open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/*
+ * The drawer's links arrive a beat after the panel, in the order they are
+ * read. The stagger is small enough to feel like settling rather than
+ * choreography.
+ */
+dialog[data-menu][open] nav li {
+  animation: velora-drawer-item var(--duration-slow) var(--ease-entrance) both;
+  animation-delay: calc(var(--duration-fast) + var(--index, 0) * 60ms);
+}
+
+@keyframes velora-drawer-item {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * Reduced motion.
+ *
+ * Reveals resolve straight to their final state, pinned scroll sequences fall
+ * back to a static composition (handled by the components that own them), and
+ * nothing in the interface moves on its own.
+ */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
@@ -32,5 +324,11 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 }
