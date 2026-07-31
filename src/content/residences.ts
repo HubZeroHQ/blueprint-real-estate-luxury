@@ -79,7 +79,6 @@ export const residences: Residence[] = [
       },
     ],
     advisor: "caleb-ashworth",
-    featured: true,
   },
   {
     slug: "coreen-ridge",

@@ -130,10 +130,7 @@ export function HomeHero() {
         ref={cueRef}
         className="pointer-events-none absolute inset-x-0 bottom-6 hidden justify-center md:flex"
       >
-        <span
-          className="text-label uppercase text-muted"
-          style={{ letterSpacing: "var(--tracking-label)" }}
-        >
+        <span className="text-label uppercase text-muted">
           {hero.scrollCue}
         </span>
       </div>

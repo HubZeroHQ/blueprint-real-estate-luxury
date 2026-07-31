@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, KeyboardEvent, MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -41,9 +41,15 @@ import { telHref } from "@/utils/format";
  *
  * The drawer is a native modal dialog. That is a deliberate choice rather
  * than a shortcut: it renders in the browser's top layer, so it cannot be
- * trapped by the bar's own stacking context, and it brings focus containment,
- * background inertness, and dismissal on Escape without reimplementing any
- * of them.
+ * trapped by the bar's own stacking context, and it brings focus containment
+ * and background inertness without reimplementing either.
+ *
+ * Dismissal, however, is handled here rather than left to the element. Every
+ * way of closing the drawer — the trigger, Escape, following a link — sets
+ * the same piece of state, and the element is told what that state is. The
+ * alternative, letting the dialog close itself and following its events,
+ * leaves the trigger and the body's scroll lock stranded wherever those
+ * events do not arrive.
  */
 export function Header() {
   const pathname = usePathname();
@@ -76,17 +82,19 @@ export function Header() {
     return () => observer.disconnect();
   }, []);
 
-  const closeMenu = useCallback(() => {
-    dialogRef.current?.close();
-  }, []);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const openMenu = useCallback(() => setMenuOpen(true), []);
 
-  const openMenu = useCallback(() => {
-    dialogRef.current?.showModal();
-    setMenuOpen(true);
-  }, []);
-
-  // The dialog can close itself — Escape, or a click on its backdrop — so the
-  // open flag follows the element rather than the other way round.
+  /*
+   * `menuOpen` is the drawer's open state, and the element is told what it is.
+   *
+   * The reverse — treating the dialog as the source of truth and following its
+   * `close` event — leaves the trigger, the scroll lock and the element out of
+   * step with each other on any browser where that event does not arrive as
+   * expected. The visible symptom is a page that can no longer be scrolled
+   * after the menu has apparently been dismissed, which is exactly the class
+   * of failure that comes from deriving state from something you do not own.
+   */
   useEffect(() => {
     const dialog = dialogRef.current;
 
@@ -94,11 +102,40 @@ export function Header() {
       return;
     }
 
-    const onClose = () => setMenuOpen(false);
+    if (menuOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!menuOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [menuOpen]);
 
-    dialog.addEventListener("close", onClose);
+  /*
+   * Escape closes the drawer the same way the trigger does.
+   *
+   * Left to the element, Escape dismisses the dialog and announces it after
+   * the fact; a keydown handler routes the same gesture through the state
+   * that owns the drawer, so there is one way in and one way out.
+   */
+  const onMenuKeyDown = useCallback((event: KeyboardEvent<HTMLDialogElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setMenuOpen(false);
+    }
+  }, []);
 
-    return () => dialog.removeEventListener("close", onClose);
+  // A last line of sync, for any dismissal the browser performs on its own.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (!dialog) {
+      return;
+    }
+
+    const dismissed = () => setMenuOpen(false);
+
+    dialog.addEventListener("close", dismissed);
+
+    return () => dialog.removeEventListener("close", dismissed);
   }, []);
 
   useEffect(() => {
@@ -117,10 +154,14 @@ export function Header() {
   }, [menuOpen]);
 
   // A navigation that stays open after taking the visitor somewhere else has
-  // not finished the interaction.
-  useEffect(() => {
-    dialogRef.current?.close();
-  }, [pathname]);
+  // not finished the interaction. Following the click rather than the route
+  // also closes the drawer when the link points at the page already open,
+  // which a route change would never report.
+  const followLink = useCallback((event: MouseEvent<HTMLElement>) => {
+    if ((event.target as HTMLElement).closest("a")) {
+      setMenuOpen(false);
+    }
+  }, []);
 
   return (
     <header
@@ -165,7 +206,6 @@ export function Header() {
                   "relative py-1 text-label uppercase",
                   active ? "text-primary" : "text-secondary hover:text-primary"
                 )}
-                style={{ letterSpacing: "var(--tracking-label)" }}
               >
                 {item.label}
 
@@ -192,7 +232,6 @@ export function Header() {
           aria-expanded={menuOpen}
           aria-controls="primary-menu"
           className="text-label uppercase text-primary lg:hidden"
-          style={{ letterSpacing: "var(--tracking-label)" }}
         >
           {menuOpen ? "Close" : "Menu"}
         </button>
@@ -201,13 +240,23 @@ export function Header() {
       <dialog
         ref={dialogRef}
         id="primary-menu"
+        onKeyDown={onMenuKeyDown}
         data-menu
         data-surface="ink"
-        aria-label="Primary"
+        aria-label="Menu"
         className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-surface p-0 text-primary"
       >
-        <div className="flex min-h-full flex-col px-6 pb-14 pt-28 md:px-10">
-          <nav aria-label="Primary" className="flex-1">
+        <div
+          onClick={followLink}
+          className="flex min-h-full flex-col px-6 pb-14 pt-28 md:px-10"
+        >
+          {/*
+            Named distinctly from the bar's own navigation: both can be in the
+            document at once — a drawer opened on a narrow screen survives a
+            resize past the breakpoint — and two landmarks called "Primary"
+            help nobody navigating by landmark.
+          */}
+          <nav aria-label="Menu" className="flex-1">
             <ul className="flex flex-col border-t border-line">
               {navigation.map((item, index) => {
                 const active = isActivePath(pathname, item.href, {
@@ -227,7 +276,7 @@ export function Header() {
                     >
                       <span
                         className={cn(
-                          "font-display text-[clamp(2rem,9vw,2.75rem)] font-light leading-none tracking-[-0.02em]",
+                          "font-display text-[clamp(2rem,9vw,2.75rem)] font-light leading-none tracking-display",
                           active ? "text-primary" : "text-primary/85"
                         )}
                       >
@@ -265,10 +314,7 @@ export function Header() {
               </a>
             </div>
 
-            <ul
-              className="flex flex-wrap gap-x-6 gap-y-2 text-label uppercase text-muted"
-              style={{ letterSpacing: "var(--tracking-label)" }}
-            >
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-label uppercase text-muted">
               {legalNavigation.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="hover:text-primary">

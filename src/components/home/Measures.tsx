@@ -23,14 +23,11 @@ export function Measures() {
               style={revealDelay(index)}
               className="flex flex-col gap-4"
             >
-              <dt
-                className="order-2 text-label uppercase text-accent"
-                style={{ letterSpacing: "var(--tracking-label)" }}
-              >
+              <dt className="order-2 text-label uppercase text-accent">
                 {measure.label}
               </dt>
 
-              <dd className="order-1 font-display text-[clamp(3rem,5vw,4.5rem)] font-light leading-none tracking-[var(--tracking-display)] text-primary">
+              <dd className="order-1 font-display text-[clamp(3rem,5vw,4.5rem)] font-light leading-none tracking-display text-primary">
                 <CountUp value={measure.value} suffix={measure.suffix} />
               </dd>
 

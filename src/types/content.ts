@@ -56,8 +56,6 @@ export interface Residence {
   gallery: ContentImage[];
   /** Slug of the advisor who represents this residence. */
   advisor: string;
-  /** Marks the residence used by the home page's signature sequence. */
-  featured?: boolean;
 }
 
 export interface Neighbourhood {

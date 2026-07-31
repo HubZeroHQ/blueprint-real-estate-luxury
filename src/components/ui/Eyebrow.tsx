@@ -5,6 +5,12 @@ import { cn } from "@/utils/cn";
 interface EyebrowProps extends HTMLAttributes<HTMLParagraphElement> {
   /** Draws a short hairline before the label, used to open a section. */
   rule?: boolean;
+  /**
+   * The element to render. Where the eyebrow is the only thing naming a
+   * section — a group of cards with no display heading above it — it is that
+   * section's heading and should say so, at no cost to the visual design.
+   */
+  as?: "p" | "h2" | "h3";
 }
 
 /**
@@ -14,17 +20,17 @@ interface EyebrowProps extends HTMLAttributes<HTMLParagraphElement> {
  */
 export function Eyebrow({
   rule = false,
+  as: Component = "p",
   className,
   children,
   ...props
 }: EyebrowProps) {
   return (
-    <p
+    <Component
       className={cn(
         "flex items-center gap-4 text-label font-normal uppercase text-muted",
         className
       )}
-      style={{ letterSpacing: "var(--tracking-label)" }}
       {...props}
     >
       {rule ? (
@@ -32,6 +38,6 @@ export function Eyebrow({
       ) : null}
 
       {children}
-    </p>
+    </Component>
   );
 }

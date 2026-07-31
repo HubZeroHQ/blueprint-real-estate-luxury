@@ -71,6 +71,32 @@ export function formatNumber(value: number): string {
   return numberFormatter.format(value);
 }
 
+const spelled = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+];
+
+/**
+ * Counts written into a sentence are spelled out; figures presented as data
+ * are not. It is the convention the rest of the copy already follows, and
+ * having it here is what lets a heading state a count read from the content
+ * without the sentence reading like a spreadsheet.
+ */
+export function spellCount(value: number): string {
+  return spelled[value] ?? formatNumber(value);
+}
+
 /**
  * Telephone numbers are written in international format everywhere they are
  * displayed; `tel:` links need the same number without separators.

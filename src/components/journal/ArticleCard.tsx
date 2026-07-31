@@ -10,11 +10,18 @@ interface ArticleCardProps {
   article: Article;
   emphasis?: "default" | "feature";
   sizes?: string;
+  /**
+   * The card's place in the document outline. A card sits at h3 beneath a
+   * labelled section, and at h2 where the grid is the page's own content
+   * directly beneath its title — which is a decision only the page can make.
+   */
+  headingLevel?: "h2" | "h3";
 }
 
 export function ArticleCard({
   article,
   emphasis = "default",
+  headingLevel = "h3",
   sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
 }: ArticleCardProps) {
   const author = getAdvisor(article.author);
@@ -41,7 +48,6 @@ export function ArticleCard({
         <div className="mt-6 flex flex-col gap-3">
           <div
             className="flex flex-wrap items-center gap-x-4 gap-y-1 text-label uppercase text-muted"
-            style={{ letterSpacing: "var(--tracking-label)" }}
           >
             <span className="text-accent">{article.category}</span>
             <span aria-hidden>—</span>
@@ -51,7 +57,7 @@ export function ArticleCard({
           </div>
 
           <Heading
-            as="h3"
+            as={headingLevel}
             size={emphasis === "feature" ? "heading" : "subheading"}
             className="max-w-xl transition-colors duration-[var(--duration-fast)] group-hover:text-accent"
           >

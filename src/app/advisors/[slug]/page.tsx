@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -100,7 +101,12 @@ export default async function AdvisorPage({ params }: AdvisorPageProps) {
               />
             </Reveal>
 
-            <Reveal className="flex flex-col justify-center">
+            {/* Above the fold, so it opens on load rather than on scroll. */}
+            <div
+              className="flex flex-col justify-center"
+              style={{ "--hero-delay": "120ms" } as CSSProperties}
+              data-hero-follow
+            >
               <Eyebrow rule>{advisor.role}</Eyebrow>
 
               <Heading as="h1" size="display" className="mt-7">
@@ -113,10 +119,7 @@ export default async function AdvisorPage({ params }: AdvisorPageProps) {
 
               <dl className="mt-12 grid gap-8 sm:grid-cols-2">
                 <div className="flex flex-col gap-2">
-                  <dt
-                    className="text-label uppercase text-muted"
-                    style={{ letterSpacing: "var(--tracking-label)" }}
-                  >
+                  <dt className="text-label uppercase text-muted">
                     Direct line
                   </dt>
 
@@ -131,10 +134,7 @@ export default async function AdvisorPage({ params }: AdvisorPageProps) {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <dt
-                    className="text-label uppercase text-muted"
-                    style={{ letterSpacing: "var(--tracking-label)" }}
-                  >
+                  <dt className="text-label uppercase text-muted">
                     Email
                   </dt>
 
@@ -149,10 +149,7 @@ export default async function AdvisorPage({ params }: AdvisorPageProps) {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <dt
-                    className="text-label uppercase text-muted"
-                    style={{ letterSpacing: "var(--tracking-label)" }}
-                  >
+                  <dt className="text-label uppercase text-muted">
                     With Velora since
                   </dt>
 
@@ -160,10 +157,7 @@ export default async function AdvisorPage({ params }: AdvisorPageProps) {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <dt
-                    className="text-label uppercase text-muted"
-                    style={{ letterSpacing: "var(--tracking-label)" }}
-                  >
+                  <dt className="text-label uppercase text-muted">
                     Covers
                   </dt>
 
@@ -188,14 +182,14 @@ export default async function AdvisorPage({ params }: AdvisorPageProps) {
                   </dd>
                 </div>
               </dl>
-            </Reveal>
+            </div>
           </div>
         </Container>
       </section>
 
       <Section surface="bone">
         <Container size="narrow">
-          <Eyebrow rule>Background</Eyebrow>
+          <Eyebrow as="h2" rule>Background</Eyebrow>
 
           <div className="mt-10 flex flex-col gap-6 text-body leading-relaxed text-secondary">
             {advisor.bio.map((paragraph) => (
@@ -212,7 +206,7 @@ export default async function AdvisorPage({ params }: AdvisorPageProps) {
       {represented.length > 0 ? (
         <Section surface="ink" spacing="tight">
           <Container>
-            <Eyebrow rule>Represented by {advisor.name}</Eyebrow>
+            <Eyebrow as="h2" rule>Represented by {advisor.name}</Eyebrow>
 
             <ul className="mt-16 grid gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
               {represented.map((residence, index) => (
@@ -230,7 +224,7 @@ export default async function AdvisorPage({ params }: AdvisorPageProps) {
       {written.length > 0 ? (
         <Section surface="bone" spacing="tight">
           <Container>
-            <Eyebrow rule>Written for the Journal</Eyebrow>
+            <Eyebrow as="h2" rule>Written for the Journal</Eyebrow>
 
             <ul className="mt-16 grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
               {written.map((article, index) => (

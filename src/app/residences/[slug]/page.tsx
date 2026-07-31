@@ -113,7 +113,6 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
           <Link
             href={`/neighbourhoods/${neighbourhood.slug}`}
             className="text-label uppercase text-secondary hover:text-primary"
-            style={{ letterSpacing: "var(--tracking-label)" }}
           >
             {neighbourhood.name}
           </Link>
@@ -125,10 +124,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
           <dl className="grid gap-x-10 gap-y-10 border-b border-line pb-14 sm:grid-cols-3 lg:grid-cols-6">
             {facts.map((fact) => (
               <div key={fact.label} className="flex flex-col gap-2">
-                <dt
-                  className="text-label uppercase text-muted"
-                  style={{ letterSpacing: "var(--tracking-label)" }}
-                >
+                <dt className="text-label uppercase text-muted">
                   {fact.label}
                 </dt>
 
@@ -228,10 +224,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
                   style={revealDelay(index, 50)}
                   className="flex flex-col gap-2 border-t border-line py-6"
                 >
-                  <dt
-                    className="text-label uppercase text-muted"
-                    style={{ letterSpacing: "var(--tracking-label)" }}
-                  >
+                  <dt className="text-label uppercase text-muted">
                     {entry.label}
                   </dt>
 
@@ -242,10 +235,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
               ))}
 
               <Reveal className="flex flex-col gap-2 border-t border-line py-6">
-                <dt
-                  className="text-label uppercase text-muted"
-                  style={{ letterSpacing: "var(--tracking-label)" }}
-                >
+                <dt className="text-label uppercase text-muted">
                   Architect
                 </dt>
 
@@ -255,10 +245,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
               </Reveal>
 
               <Reveal className="flex flex-col gap-2 border-t border-line py-6">
-                <dt
-                  className="text-label uppercase text-muted"
-                  style={{ letterSpacing: "var(--tracking-label)" }}
-                >
+                <dt className="text-label uppercase text-muted">
                   Tenure
                 </dt>
 
@@ -301,10 +288,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
                     </Link>
                   </Heading>
 
-                  <p
-                    className="text-label uppercase text-muted"
-                    style={{ letterSpacing: "var(--tracking-label)" }}
-                  >
+                  <p className="text-label uppercase text-muted">
                     {advisor.role}
                   </p>
 
@@ -372,7 +356,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
       {related.length > 0 ? (
         <Section surface="ink" spacing="tight">
           <Container>
-            <Eyebrow rule>Also represented</Eyebrow>
+            <Eyebrow as="h2" rule>Also represented</Eyebrow>
 
             <ul className="mt-16 grid gap-x-10 gap-y-16 sm:grid-cols-2">
               {related.map((item, index) => (

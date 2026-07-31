@@ -16,6 +16,12 @@ interface ResidenceCardProps {
   /** Governs the `sizes` hint, so the browser fetches the right file. */
   sizes?: string;
   priority?: boolean;
+  /**
+   * The card's place in the document outline. A card sits at h3 beneath a
+   * labelled section, and at h2 where the grid is the page's own content
+   * directly beneath its title — which is a decision only the page can make.
+   */
+  headingLevel?: "h2" | "h3";
 }
 
 /**
@@ -29,6 +35,7 @@ interface ResidenceCardProps {
 export function ResidenceCard({
   residence,
   emphasis = "default",
+  headingLevel = "h3",
   sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
   priority = false,
 }: ResidenceCardProps) {
@@ -57,13 +64,13 @@ export function ResidenceCard({
           <div className="flex items-center justify-between gap-4">
             <AvailabilityTag availability={residence.availability} />
 
-            <span className="text-label uppercase text-muted" style={{ letterSpacing: "var(--tracking-label)" }}>
+            <span className="text-label uppercase text-muted">
               {neighbourhood.name}
             </span>
           </div>
 
           <Heading
-            as="h3"
+            as={headingLevel}
             size="heading"
             className="transition-colors duration-[var(--duration-fast)] group-hover:text-accent"
           >

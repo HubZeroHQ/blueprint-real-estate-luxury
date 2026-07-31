@@ -6,14 +6,12 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { Reveal } from "@/components/shared/Reveal";
 import { NeighbourhoodCard } from "@/components/neighbourhoods/NeighbourhoodCard";
 import { neighbourhoodsWithCounts } from "@/content";
+import { pageHeroes } from "@/content/collections";
 import { createMetadata } from "@/seo/createMetadata";
 import { breadcrumbJsonLd } from "@/seo/jsonLd";
 import { revealDelay } from "@/utils/motion";
 
-const hero = {
-  src: "/images/collections/neighbourhoods.jpg",
-  alt: "The Vellan Coast seen from the air in flat morning light, headland, bay and estuary in one frame.",
-};
+const hero = pageHeroes.neighbourhoods;
 
 export const metadata = createMetadata({
   title: "Neighbourhoods on the Vellan Coast",
@@ -66,6 +64,7 @@ export default function NeighbourhoodsPage() {
                 <Reveal style={revealDelay(index % 2)}>
                   <NeighbourhoodCard
                     neighbourhood={place}
+                    headingLevel="h2"
                     meta={`${place.residenceCount} ${
                       place.residenceCount === 1 ? "residence" : "residences"
                     } represented here`}

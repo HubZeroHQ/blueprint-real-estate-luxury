@@ -6,14 +6,12 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { Reveal } from "@/components/shared/Reveal";
 import { ArticleCard } from "@/components/journal/ArticleCard";
 import { sortedArticles } from "@/content";
+import { pageHeroes } from "@/content/collections";
 import { createMetadata } from "@/seo/createMetadata";
 import { breadcrumbJsonLd } from "@/seo/jsonLd";
 import { revealDelay } from "@/utils/motion";
 
-const hero = {
-  src: "/images/collections/journal.jpg",
-  alt: "A desk with survey drawings, a stone sample and a notebook, lit by flat north light.",
-};
+const hero = pageHeroes.journal;
 
 export const metadata = createMetadata({
   title: "Journal",
@@ -60,6 +58,7 @@ export default function JournalPage() {
             <ArticleCard
               article={lead}
               emphasis="feature"
+              headingLevel="h2"
               sizes="(min-width: 1024px) 80vw, 100vw"
             />
           </Reveal>
@@ -68,7 +67,7 @@ export default function JournalPage() {
             {rest.map((article, index) => (
               <li key={article.slug}>
                 <Reveal style={revealDelay(index % 3)}>
-                  <ArticleCard article={article} />
+                  <ArticleCard article={article} headingLevel="h2" />
                 </Reveal>
               </li>
             ))}

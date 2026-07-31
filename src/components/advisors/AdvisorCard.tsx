@@ -7,10 +7,17 @@ import type { Advisor } from "@/types/content";
 interface AdvisorCardProps {
   advisor: Advisor;
   sizes?: string;
+  /**
+   * The card's place in the document outline. A card sits at h3 beneath a
+   * labelled section, and at h2 where the grid is the page's own content
+   * directly beneath its title — which is a decision only the page can make.
+   */
+  headingLevel?: "h2" | "h3";
 }
 
 export function AdvisorCard({
   advisor,
+  headingLevel = "h3",
   sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
 }: AdvisorCardProps) {
   return (
@@ -28,17 +35,14 @@ export function AdvisorCard({
 
         <div className="mt-6 flex flex-col gap-2">
           <Heading
-            as="h3"
+            as={headingLevel}
             size="subheading"
             className="transition-colors duration-[var(--duration-fast)] group-hover:text-accent"
           >
             {advisor.name}
           </Heading>
 
-          <p
-            className="text-label uppercase text-muted"
-            style={{ letterSpacing: "var(--tracking-label)" }}
-          >
+          <p className="text-label uppercase text-muted">
             {advisor.role}
           </p>
 

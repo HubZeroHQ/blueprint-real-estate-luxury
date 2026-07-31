@@ -6,6 +6,8 @@ import { ResidenceCard } from "./ResidenceCard";
 import { availabilityLabels } from "./AvailabilityTag";
 import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
+import { Select } from "@/components/ui/Select";
+import { fieldClass, labelClass } from "@/components/ui/field";
 import type { Availability, Neighbourhood, Residence } from "@/types/content";
 import { cn } from "@/utils/cn";
 
@@ -24,15 +26,6 @@ const bedroomOptions = [
   { value: 4, label: "4 or more" },
   { value: 5, label: "5 or more" },
 ];
-
-const selectClass = cn(
-  "w-full appearance-none border-0 border-b border-line bg-transparent",
-  "py-3 pr-8 text-body font-light text-primary",
-  "focus:border-primary focus:outline-none",
-  "transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)]"
-);
-
-const labelClass = "block text-label uppercase text-muted";
 
 /**
  * Property search.
@@ -121,76 +114,58 @@ export function ResidenceFilters({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Name or description"
-            className={cn(selectClass, "pr-0 placeholder:text-muted")}
+            className={cn(fieldClass, "pr-0")}
           />
         </div>
 
         {lockedAvailability ? null : (
-          <div>
-            <label className={labelClass} htmlFor={`${fieldId}-availability`}>
-              Availability
-            </label>
+          <Select
+            id={`${fieldId}-availability`}
+            label="Availability"
+            value={availability}
+            onChange={(event) =>
+              setAvailability(event.target.value as AvailabilityFilter)
+            }
+          >
+            <option value="all">All residences</option>
 
-            <select
-              id={`${fieldId}-availability`}
-              value={availability}
-              onChange={(event) =>
-                setAvailability(event.target.value as AvailabilityFilter)
-              }
-              className={selectClass}
-            >
-              <option value="all">All residences</option>
-
-              {(Object.keys(availabilityLabels) as Availability[]).map(
-                (value) => (
-                  <option key={value} value={value}>
-                    {availabilityLabels[value]}
-                  </option>
-                )
-              )}
-            </select>
-          </div>
+            {(Object.keys(availabilityLabels) as Availability[]).map(
+              (value) => (
+                <option key={value} value={value}>
+                  {availabilityLabels[value]}
+                </option>
+              )
+            )}
+          </Select>
         )}
 
-        <div>
-          <label className={labelClass} htmlFor={`${fieldId}-neighbourhood`}>
-            Neighbourhood
-          </label>
+        <Select
+          id={`${fieldId}-neighbourhood`}
+          label="Neighbourhood"
+          value={neighbourhood}
+          onChange={(event) => setNeighbourhood(event.target.value)}
+        >
+          <option value="all">Anywhere on the coast</option>
 
-          <select
-            id={`${fieldId}-neighbourhood`}
-            value={neighbourhood}
-            onChange={(event) => setNeighbourhood(event.target.value)}
-            className={selectClass}
-          >
-            <option value="all">Anywhere on the coast</option>
+          {neighbourhoods.map((place) => (
+            <option key={place.slug} value={place.slug}>
+              {place.name}
+            </option>
+          ))}
+        </Select>
 
-            {neighbourhoods.map((place) => (
-              <option key={place.slug} value={place.slug}>
-                {place.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className={labelClass} htmlFor={`${fieldId}-bedrooms`}>
-            Bedrooms
-          </label>
-
-          <select
-            id={`${fieldId}-bedrooms`}
-            value={bedrooms}
-            onChange={(event) => setBedrooms(Number(event.target.value))}
-            className={selectClass}
-          >
-            {bedroomOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        <Select
+          id={`${fieldId}-bedrooms`}
+          label="Bedrooms"
+          value={bedrooms}
+          onChange={(event) => setBedrooms(Number(event.target.value))}
+        >
+          {bedroomOptions.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </Select>
       </form>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
@@ -211,7 +186,7 @@ export function ResidenceFilters({
         <ul className="mt-12 grid gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((residence) => (
             <li key={residence.slug}>
-              <ResidenceCard residence={residence} />
+              <ResidenceCard residence={residence} headingLevel="h2" />
             </li>
           ))}
         </ul>

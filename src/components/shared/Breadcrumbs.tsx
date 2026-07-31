@@ -26,10 +26,7 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
 
   return (
     <nav aria-label="Breadcrumb" className={cn(className)}>
-      <ol
-        className="flex flex-wrap items-center gap-x-3 gap-y-1 text-label uppercase text-muted"
-        style={{ letterSpacing: "var(--tracking-label)" }}
-      >
+      <ol className="flex flex-wrap items-center gap-x-3 gap-y-1 text-label uppercase text-muted">
         {items.map((crumb, index) => (
           <li key={crumb.href} className="flex items-center gap-3">
             {index > 0 ? <span aria-hidden>—</span> : null}

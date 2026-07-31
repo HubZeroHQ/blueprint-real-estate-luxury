@@ -53,7 +53,6 @@ export default function NotFound() {
                   <Link
                     href={item.href}
                     className="text-label uppercase text-secondary hover:text-primary"
-                    style={{ letterSpacing: "var(--tracking-label)" }}
                   >
                     {item.label}
                   </Link>

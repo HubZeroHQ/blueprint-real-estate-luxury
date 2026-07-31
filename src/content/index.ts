@@ -7,6 +7,7 @@ import type {
 } from "@/types/content";
 
 import { advisors } from "./advisors";
+import { orbit } from "./home";
 import { articles } from "./journal";
 import { neighbourhoods } from "./neighbourhoods";
 import { residences } from "./residences";
@@ -16,7 +17,8 @@ export { advisors, articles, neighbourhoods, residences };
 /**
  * Content access.
  *
- * Two lookups exist for every collection, and the difference between them is
+ * Every collection is indexed by slug, and each is given whichever of the two
+ * lookups it is actually asked for. The difference between them is
  * deliberate:
  *
  *   find — the slug came from a URL and may legitimately not exist, so the
@@ -51,7 +53,6 @@ const advisorIndex = indexBySlug(advisors, "advisor");
 const articleIndex = indexBySlug(articles, "article");
 
 export const findResidence = residenceIndex.find;
-export const getResidence = residenceIndex.get;
 
 export const findNeighbourhood = neighbourhoodIndex.find;
 export const getNeighbourhood = neighbourhoodIndex.get;
@@ -60,7 +61,6 @@ export const findAdvisor = advisorIndex.find;
 export const getAdvisor = advisorIndex.get;
 
 export const findArticle = articleIndex.find;
-export const getArticle = articleIndex.get;
 
 /**
  * Listing order.
@@ -104,16 +104,6 @@ export function residencesForAdvisor(slug: string): Residence[] {
   return sortResidences(
     residences.filter((residence) => residence.advisor === slug)
   );
-}
-
-export function featuredResidence(): Residence {
-  const featured = residences.find((residence) => residence.featured);
-
-  if (!featured) {
-    throw new Error("No residence is marked as featured.");
-  }
-
-  return featured;
 }
 
 /**
@@ -183,3 +173,10 @@ for (const advisor of advisors) {
 for (const article of articles) {
   advisorIndex.get(article.author);
 }
+
+/**
+ * The home page's signature sequence names its residence by slug and links to
+ * it. Checking it here means that renaming a residence cannot leave the
+ * sequence pointing at a page that no longer exists.
+ */
+residenceIndex.get(orbit.residence);

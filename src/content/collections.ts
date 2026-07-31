@@ -95,3 +95,26 @@ export const residenceCollections = {
     availability: "seasonal",
   },
 } satisfies Record<string, ResidenceCollection>;
+
+/**
+ * The heroes for the index pages that are not part of the portfolio.
+ *
+ * They live here rather than in the route files for the same reason every
+ * other image in the blueprint does: every photograph the site asks for can
+ * be found by reading `src/content/`, which is what makes the photography
+ * manifest a complete account of what has to exist.
+ */
+export const pageHeroes = {
+  neighbourhoods: {
+    src: "/images/collections/neighbourhoods.jpg",
+    alt: "The Vellan Coast seen from the air in flat morning light, headland, bay and estuary in one frame.",
+  },
+  advisors: {
+    src: "/images/collections/advisors.jpg",
+    alt: "The map room of the Velora atelier, flat files and rolled drawings lit by a tall quayside window.",
+  },
+  journal: {
+    src: "/images/collections/journal.jpg",
+    alt: "A desk with survey drawings, a stone sample and a notebook, lit by flat north light.",
+  },
+} satisfies Record<string, ContentImage>;

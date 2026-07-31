@@ -163,7 +163,7 @@ export default function AboutPage() {
 
       <Section surface="bone" spacing="tight">
         <Container>
-          <Eyebrow rule>The four of us</Eyebrow>
+          <Eyebrow as="h2" rule>The four of us</Eyebrow>
 
           <ul className="mt-16 grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
             {advisors.map((advisor, index) => (

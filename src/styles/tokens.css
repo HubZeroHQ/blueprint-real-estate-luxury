@@ -40,6 +40,13 @@
 
   --palette-stone-400: #a9a297;
   --palette-stone-500: #857e73;
+  /*
+   * The muted tone for the bone surface. Stone 500 is correct against ink
+   * (4.66:1) but reaches only 3.5:1 against bone, which is below WCAG AA for
+   * the label sizes it is used at. This step exists so both surfaces can have
+   * a muted tone that actually passes rather than one that passes on average.
+   */
+  --palette-stone-550: #6f685f;
   --palette-stone-600: #635d54;
 
   --palette-brass-400: #c2a578;
@@ -57,7 +64,7 @@
 
   --text-primary: var(--palette-ink-900);
   --text-secondary: var(--palette-stone-600);
-  --text-muted: var(--palette-stone-500);
+  --text-muted: var(--palette-stone-550);
   --text-inverse: var(--palette-bone-100);
 
   --accent: var(--palette-brass-600);
@@ -133,6 +140,7 @@
 
   --tracking-hero: -0.03em;
   --tracking-display: -0.02em;
+  --tracking-heading: -0.01em;
   --tracking-label: 0.26em;
 
   --leading-display: 0.95;
@@ -216,7 +224,7 @@
 
   --text-primary: var(--palette-ink-900);
   --text-secondary: var(--palette-stone-600);
-  --text-muted: var(--palette-stone-500);
+  --text-muted: var(--palette-stone-550);
   --text-inverse: var(--palette-bone-100);
 
   --accent: var(--palette-brass-600);

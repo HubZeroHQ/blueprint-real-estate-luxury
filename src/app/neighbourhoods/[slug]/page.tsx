@@ -194,7 +194,7 @@ export default async function NeighbourhoodPage({
       {advisors.length > 0 ? (
         <Section surface="bone" spacing="tight">
           <Container>
-            <Eyebrow rule>Who to speak to about {place.name}</Eyebrow>
+            <Eyebrow as="h2" rule>Who to speak to about {place.name}</Eyebrow>
 
             <ul className="mt-16 grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
               {advisors.map((advisor, index) => (

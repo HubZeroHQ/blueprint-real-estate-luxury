@@ -57,6 +57,9 @@ const fragmentShader = /* glsl */ `
 `;
 
 export interface SkyUniforms {
+  /** Present so the set satisfies the renderer's uniform map; the named
+   *  members below are what the rig actually drives. */
+  [uniform: string]: { value: Vector3 | Color };
   uSun: { value: Vector3 };
   uZenith: { value: Color };
   uHorizon: { value: Color };

@@ -4,6 +4,8 @@ import { useId, useState } from "react";
 import type { FormEvent } from "react";
 
 import { Button } from "@/components/ui/Button";
+import { Select } from "@/components/ui/Select";
+import { fieldClass, labelClass } from "@/components/ui/field";
 import { site } from "@/config/site";
 import { contact } from "@/content/contact";
 import type { Residence } from "@/types/content";
@@ -16,15 +18,6 @@ interface EnquiryFormProps {
   /** Overrides the recipient — a residence's own advisor, where there is one. */
   recipient?: string;
 }
-
-const fieldClass = cn(
-  "w-full appearance-none border-0 border-b border-line bg-transparent",
-  "py-3 text-body font-light text-primary placeholder:text-muted",
-  "focus:border-primary focus:outline-none",
-  "transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)]"
-);
-
-const labelClass = "block text-label uppercase text-muted";
 
 /**
  * The enquiry form.
@@ -133,35 +126,29 @@ export function EnquiryForm({
           />
         </div>
 
-        <div>
-          <label className={labelClass} htmlFor={`${fieldId}-interest`}>
-            Enquiry
-          </label>
-
-          <select
-            id={`${fieldId}-interest`}
-            name="interest"
-            defaultValue={contact.enquiryTypes[0].label}
-            className={cn(fieldClass, "pr-8")}
-          >
-            {contact.enquiryTypes.map((type) => (
-              <option key={type.id} value={type.label}>
-                {type.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        <Select
+          id={`${fieldId}-interest`}
+          name="interest"
+          label="Enquiry"
+          defaultValue={contact.enquiryTypes[0].label}
+        >
+          {contact.enquiryTypes.map((type) => (
+            <option key={type.id} value={type.label}>
+              {type.label}
+            </option>
+          ))}
+        </Select>
 
         <div className="sm:col-span-2">
-          <label className={labelClass} htmlFor={`${fieldId}-residence`}>
-            Residence <span className="normal-case">(optional)</span>
-          </label>
-
-          <select
+          <Select
             id={`${fieldId}-residence`}
             name="residence"
+            label={
+              <>
+                Residence <span className="normal-case">(optional)</span>
+              </>
+            }
             defaultValue={defaultResidence ?? ""}
-            className={cn(fieldClass, "pr-8")}
           >
             <option value="">No particular residence</option>
 
@@ -170,7 +157,7 @@ export function EnquiryForm({
                 {residence.name}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <div className="sm:col-span-2">

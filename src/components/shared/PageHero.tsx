@@ -1,10 +1,9 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 
 import { Container } from "@/components/layout/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
-import { Reveal } from "@/components/shared/Reveal";
 import { Breadcrumbs, type Breadcrumb } from "@/components/shared/Breadcrumbs";
 import type { ContentImage } from "@/types/content";
 import { cn } from "@/utils/cn";
@@ -74,19 +73,39 @@ export function PageHero({
       <Container className="relative">
         <Breadcrumbs items={breadcrumbs} className="mb-10" />
 
-        <Reveal>
-          {eyebrow ? <Eyebrow rule>{eyebrow}</Eyebrow> : null}
+        {/*
+          The hero is above the fold on every route, so its entrance plays on
+          load rather than waiting for an intersection observer. A page title
+          that is invisible until JavaScript has hydrated is not an entrance;
+          it is a page that has not loaded yet.
+        */}
+        <div style={{ "--hero-delay": "120ms" } as CSSProperties}>
+          {eyebrow ? (
+            <div data-hero-follow style={{ "--index": 0 } as CSSProperties}>
+              <Eyebrow rule>{eyebrow}</Eyebrow>
+            </div>
+          ) : null}
 
-          <Heading as="h1" size="display" className="mt-7 max-w-4xl">
+          <Heading
+            as="h1"
+            size="display"
+            data-hero-follow
+            style={{ "--index": 1 } as CSSProperties}
+            className="mt-7 max-w-4xl"
+          >
             {title}
           </Heading>
 
           {lead ? (
-            <p className="mt-8 max-w-xl text-lead font-light leading-relaxed text-secondary">
+            <p
+              data-hero-follow
+              style={{ "--index": 2 } as CSSProperties}
+              className="mt-8 max-w-xl text-lead font-light leading-relaxed text-secondary"
+            >
               {lead}
             </p>
           ) : null}
-        </Reveal>
+        </div>
 
         {children ? <div className="mt-12">{children}</div> : null}
       </Container>

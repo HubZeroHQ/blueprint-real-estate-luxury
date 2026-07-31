@@ -15,8 +15,18 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { OrbitSequence } from "@/components/signature/OrbitSequence";
 import { ResidenceCard } from "@/components/residences/ResidenceCard";
 import { NeighbourhoodCard } from "@/components/neighbourhoods/NeighbourhoodCard";
-import { invitation, practice, statement } from "@/content/home";
-import { neighbourhoodsWithCounts, residencesByAvailability } from "@/content";
+import {
+  coast,
+  invitation,
+  portfolio,
+  practice,
+  statement,
+} from "@/content/home";
+import {
+  neighbourhoodsWithCounts,
+  residences,
+  residencesByAvailability,
+} from "@/content";
 import { revealDelay } from "@/utils/motion";
 import { createMetadata } from "@/seo/createMetadata";
 
@@ -49,9 +59,9 @@ export default function HomePage() {
           <Reveal>
             <Eyebrow rule>{statement.eyebrow}</Eyebrow>
 
-            <p className="mt-10 max-w-4xl text-balance font-display text-title font-light leading-[var(--leading-title)] tracking-[var(--tracking-display)]">
+            <Heading as="p" size="title" className="mt-10 max-w-4xl">
               {statement.text}
-            </p>
+            </Heading>
 
             <p className="mt-10 text-small text-muted">{statement.note}</p>
           </Reveal>
@@ -64,15 +74,15 @@ export default function HomePage() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div>
-              <Eyebrow rule>Available now</Eyebrow>
+              <Eyebrow rule>{portfolio.eyebrow}</Eyebrow>
 
               <Heading as="h2" size="title" className="mt-6 max-w-xl">
-                Three of the nine residences we currently represent
+                {portfolio.title(available.length, residences.length)}
               </Heading>
             </div>
 
-            <Button href="/residences" variant="outline">
-              All residences
+            <Button href={portfolio.action.href} variant="outline">
+              {portfolio.action.label}
             </Button>
           </div>
 
@@ -96,15 +106,15 @@ export default function HomePage() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div>
-              <Eyebrow rule>The coast</Eyebrow>
+              <Eyebrow rule>{coast.eyebrow}</Eyebrow>
 
               <Heading as="h2" size="title" className="mt-6 max-w-xl">
-                Five places, twenty miles, one practice
+                {coast.title(places.length)}
               </Heading>
             </div>
 
-            <Button href="/neighbourhoods" variant="outline">
-              All neighbourhoods
+            <Button href={coast.action.href} variant="outline">
+              {coast.action.label}
             </Button>
           </div>
 
@@ -131,10 +141,7 @@ export default function HomePage() {
                   href={`/neighbourhoods/${place.slug}`}
                   className="group flex h-full flex-col gap-3 py-8 pr-8"
                 >
-                  <span
-                    className="text-label uppercase text-accent"
-                    style={{ letterSpacing: "var(--tracking-label)" }}
-                  >
+                  <span className="text-label uppercase text-accent">
                     {place.position}
                   </span>
 

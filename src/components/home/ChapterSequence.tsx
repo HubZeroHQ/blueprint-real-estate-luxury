@@ -123,10 +123,7 @@ export function ChapterSequence() {
               className="flex shrink-0 flex-col lg:h-full lg:w-screen lg:flex-row lg:items-stretch"
             >
               <div className="flex flex-col justify-center px-6 pb-14 md:px-10 lg:w-[52%] lg:px-14 lg:pb-24 lg:pt-0">
-                <p
-                  className="text-label uppercase text-accent"
-                  style={{ letterSpacing: "var(--tracking-label)" }}
-                >
+                <p className="text-label uppercase text-accent">
                   {panel.index}
                 </p>
 

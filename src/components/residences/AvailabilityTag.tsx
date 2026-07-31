@@ -30,7 +30,6 @@ export function AvailabilityTag({
         availability === "reserved" ? "text-muted" : "text-accent",
         className
       )}
-      style={{ letterSpacing: "var(--tracking-label)" }}
     >
       <span
         aria-hidden

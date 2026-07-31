@@ -185,7 +185,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
       <Section surface="ink" spacing="tight">
         <Container>
-          <Eyebrow rule>More from the Journal</Eyebrow>
+          <Eyebrow as="h2" rule>More from the Journal</Eyebrow>
 
           <ul className="mt-16 grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((item, index) => (

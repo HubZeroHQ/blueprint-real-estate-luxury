@@ -44,6 +44,18 @@
   --text-body: var(--text-body);
   --text-small: var(--text-small);
   --text-label: var(--text-label);
+  /*
+   * The label's tracking belongs to the label, not to the components that use
+   * it. Binding it to the type scale here is what stops it being restated as
+   * an inline style at every eyebrow, tag, breadcrumb and navigation item —
+   * and what stops one of those quietly drifting to a different value.
+   */
+  --text-label--letter-spacing: var(--tracking-label);
+
+  --tracking-hero: var(--tracking-hero);
+  --tracking-display: var(--tracking-display);
+  --tracking-heading: var(--tracking-heading);
+  --tracking-label: var(--tracking-label);
 
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
@@ -185,6 +197,23 @@ button {
 }
 
 /*
+ * Reveals are an enhancement, not a gate.
+ *
+ * `Reveal` renders its hidden state on the server and only becomes visible
+ * once an intersection observer has run, which means the hidden state is the
+ * one a visitor without scripting would be left with — including the page
+ * title, since every page hero is revealed this way. Where scripting is not
+ * available there is nothing to reveal the content, so it starts revealed.
+ */
+@media (scripting: none) {
+  [data-reveal][data-state="hidden"] {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
+
+/*
  * The opening frame.
  *
  * The hero is above the fold, so its entrance cannot wait for an intersection
@@ -202,9 +231,14 @@ button {
   animation-delay: calc(160ms + var(--index, 0) * 140ms);
 }
 
+/*
+ * `--hero-delay` is when the first line arrives. The home page holds it back
+ * until the establishing shot has settled; an interior page has nothing to
+ * wait for and opens almost immediately.
+ */
 [data-hero-follow] {
   animation: velora-hero-line var(--duration-cinematic) var(--ease-entrance) both;
-  animation-delay: calc(520ms + var(--index, 0) * 120ms);
+  animation-delay: calc(var(--hero-delay, 520ms) + var(--index, 0) * 120ms);
 }
 
 @keyframes velora-hero-media {

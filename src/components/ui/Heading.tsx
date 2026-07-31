@@ -6,12 +6,10 @@ import { cn } from "@/utils/cn";
 const heading = cva("font-display font-light text-balance", {
   variants: {
     size: {
-      hero: "text-hero leading-[var(--leading-display)] tracking-[var(--tracking-hero)]",
-      display:
-        "text-display leading-[var(--leading-display)] tracking-[var(--tracking-display)]",
-      title:
-        "text-title leading-[var(--leading-title)] tracking-[var(--tracking-display)]",
-      heading: "text-heading leading-[1.15] tracking-[-0.01em]",
+      hero: "text-hero leading-[var(--leading-display)] tracking-hero",
+      display: "text-display leading-[var(--leading-display)] tracking-display",
+      title: "text-title leading-[var(--leading-title)] tracking-display",
+      heading: "text-heading leading-[1.15] tracking-heading",
       subheading: "text-subheading leading-[1.3]",
     },
   },

@@ -97,10 +97,7 @@ export default function ContactPage() {
                         {office.name}
                       </p>
 
-                      <p
-                        className="text-label uppercase text-muted"
-                        style={{ letterSpacing: "var(--tracking-label)" }}
-                      >
+                      <p className="text-label uppercase text-muted">
                         {office.role}
                       </p>
 

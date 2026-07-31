@@ -1,4 +1,5 @@
 import type { ContentImage, Testimonial } from "@/types/content";
+import { spellCount } from "@/utils/format";
 
 /**
  * Home page content.
@@ -41,12 +42,19 @@ export const statement = {
  * `from` and `to` are positions within the pinned sequence, expressed as a
  * fraction of its total scroll length.
  */
+/**
+ * The residence the signature sequence describes. Declared once here and used
+ * for both the copy and the link, so the section can never end up describing
+ * one house and linking to another. `content/index.ts` checks that it
+ * resolves.
+ */
+const signatureResidence = "vellan-house";
+
 export const orbit = {
   eyebrow: "Residence in focus",
   title: "Vellan House, examined",
   lead: "A complete circuit of the largest house we have built, from the western glazing to the quarry shelf behind it.",
-  /** The residence the sequence describes; keeps copy and data in step. */
-  residence: "vellan-house",
+  residence: signatureResidence,
   annotations: [
     {
       id: "west-elevation",
@@ -94,7 +102,40 @@ export const orbit = {
     src: "/images/home/orbit-still.jpg",
     alt: "An aerial view of Vellan House on its granite shelf, the lap pool and courtyard visible beside it.",
   } satisfies ContentImage,
-  action: { label: "See the residence in full", href: "/residences/vellan-house" },
+  action: {
+    label: "See the residence in full",
+    href: `/residences/${signatureResidence}`,
+  },
+};
+
+/** A spelled count opening a heading is capitalised like any other word. */
+function sentenceCase(word: string): string {
+  return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
+/**
+ * The portfolio and the coast, as the home page introduces them.
+ *
+ * Both headings state a count, and both counts are written by the page from
+ * the content itself rather than typed here. A practice that completes one
+ * more house should not be able to leave the home page describing a portfolio
+ * it no longer has.
+ */
+export const portfolio = {
+  eyebrow: "Available now",
+  /** `shown` and `total` are supplied by the page from the portfolio itself. */
+  title: (shown: number, total: number) =>
+    `${sentenceCase(spellCount(shown))} of the ${spellCount(
+      total
+    )} residences we currently represent`,
+  action: { label: "All residences", href: "/residences" },
+};
+
+export const coast = {
+  eyebrow: "The coast",
+  title: (places: number) =>
+    `${sentenceCase(spellCount(places))} places, twenty miles, one practice`,
+  action: { label: "All neighbourhoods", href: "/neighbourhoods" },
 };
 
 /**

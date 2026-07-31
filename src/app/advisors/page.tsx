@@ -6,14 +6,12 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { Reveal } from "@/components/shared/Reveal";
 import { AdvisorCard } from "@/components/advisors/AdvisorCard";
 import { advisors } from "@/content";
+import { pageHeroes } from "@/content/collections";
 import { createMetadata } from "@/seo/createMetadata";
 import { breadcrumbJsonLd } from "@/seo/jsonLd";
 import { revealDelay } from "@/utils/motion";
 
-const hero = {
-  src: "/images/collections/advisors.jpg",
-  alt: "The map room of the Velora atelier, flat files and rolled drawings lit by a tall quayside window.",
-};
+const hero = pageHeroes.advisors;
 
 export const metadata = createMetadata({
   title: "Advisors",
@@ -57,7 +55,7 @@ export default function AdvisorsPage() {
             {advisors.map((advisor, index) => (
               <li key={advisor.slug}>
                 <Reveal style={revealDelay(index)}>
-                  <AdvisorCard advisor={advisor} />
+                  <AdvisorCard advisor={advisor} headingLevel="h2" />
                 </Reveal>
               </li>
             ))}

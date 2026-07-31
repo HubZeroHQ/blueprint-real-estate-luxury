@@ -16,7 +16,6 @@ export default function Loading() {
       <p
         role="status"
         className="text-label uppercase text-muted"
-        style={{ letterSpacing: "var(--tracking-label)" }}
       >
         Loading
       </p>

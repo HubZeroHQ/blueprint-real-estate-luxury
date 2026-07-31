@@ -46,8 +46,6 @@ type ButtonAsLink = ButtonVariants &
 
 type ButtonProps = ButtonAsButton | ButtonAsLink;
 
-const LABEL_TRACKING = { letterSpacing: "0.2em" };
-
 /**
  * The single button in the system. Everything that invites an action uses it,
  * which is what stops secondary calls to action drifting into their own
@@ -58,13 +56,12 @@ const LABEL_TRACKING = { letterSpacing: "0.2em" };
  */
 export function Button(props: ButtonProps) {
   if (props.href !== undefined) {
-    const { href, variant, size, className, children, style, ...rest } = props;
+    const { href, variant, size, className, children, ...rest } = props;
 
     return (
       <Link
         href={href}
         className={cn(button({ variant, size }), className)}
-        style={{ ...LABEL_TRACKING, ...style }}
         {...rest}
       >
         {children}
@@ -72,13 +69,12 @@ export function Button(props: ButtonProps) {
     );
   }
 
-  const { variant, size, className, children, style, type, ...rest } = props;
+  const { variant, size, className, children, type, ...rest } = props;
 
   return (
     <button
       type={type ?? "button"}
       className={cn(button({ variant, size }), className)}
-      style={{ ...LABEL_TRACKING, ...style }}
       {...rest}
     >
       {children}

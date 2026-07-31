@@ -185,10 +185,7 @@ export function OrbitSequence() {
                     data-to={annotation.to}
                     className="absolute inset-x-0 bottom-0 max-w-md"
                   >
-                    <p
-                      className="text-label uppercase text-accent"
-                      style={{ letterSpacing: "var(--tracking-label)" }}
-                    >
+                    <p className="text-label uppercase text-accent">
                       {annotation.label}
                     </p>
 
@@ -213,10 +210,7 @@ export function OrbitSequence() {
               <ol className="grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
                 {orbit.annotations.map((annotation) => (
                   <li key={annotation.id}>
-                    <p
-                      className="text-label uppercase text-accent"
-                      style={{ letterSpacing: "var(--tracking-label)" }}
-                    >
+                    <p className="text-label uppercase text-accent">
                       {annotation.label}
                     </p>
 

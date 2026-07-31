@@ -9,11 +9,18 @@ interface NeighbourhoodCardProps {
   /** Rendered beneath the summary — usually the number of residences here. */
   meta?: string;
   sizes?: string;
+  /**
+   * The card's place in the document outline. A card sits at h3 beneath a
+   * labelled section, and at h2 where the grid is the page's own content
+   * directly beneath its title — which is a decision only the page can make.
+   */
+  headingLevel?: "h2" | "h3";
 }
 
 export function NeighbourhoodCard({
   neighbourhood,
   meta,
+  headingLevel = "h3",
   sizes = "(min-width: 1024px) 40vw, 100vw",
 }: NeighbourhoodCardProps) {
   return (
@@ -30,15 +37,12 @@ export function NeighbourhoodCard({
         </div>
 
         <div className="mt-7 flex flex-col gap-3">
-          <p
-            className="text-label uppercase text-accent"
-            style={{ letterSpacing: "var(--tracking-label)" }}
-          >
+          <p className="text-label uppercase text-accent">
             {neighbourhood.position}
           </p>
 
           <Heading
-            as="h3"
+            as={headingLevel}
             size="heading"
             className="transition-colors duration-[var(--duration-fast)] group-hover:text-accent"
           >
