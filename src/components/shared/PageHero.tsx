@@ -43,8 +43,8 @@ export function PageHero({
       className={cn(
         "relative flex flex-col justify-end overflow-hidden",
         size === "default"
-          ? "min-h-[72svh] pb-[var(--space-section-tight)] pt-40 md:pt-48"
-          : "pb-[var(--space-section-tight)] pt-40 md:pt-44"
+          ? "min-h-[78svh] pb-[var(--space-section-tight)] pt-32 md:pt-40"
+          : "pb-[var(--space-section-tight)] pt-32 md:pt-40"
       )}
     >
       {media ? (
@@ -55,12 +55,12 @@ export function PageHero({
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className="scale-[1.01] object-cover"
           />
 
           <div
             aria-hidden
-            className="absolute inset-0 bg-[color-mix(in_oklab,var(--palette-ink-950)_58%,transparent)]"
+            className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--palette-ink-950)_76%,transparent)_0%,color-mix(in_oklab,var(--palette-ink-950)_42%,transparent)_48%,color-mix(in_oklab,var(--palette-ink-950)_12%,transparent)_100%)]"
           />
 
           <div
@@ -91,7 +91,7 @@ export function PageHero({
             size="display"
             data-hero-follow
             style={{ "--index": 1 } as CSSProperties}
-            className="mt-7 max-w-4xl"
+            className="mt-7 max-w-[13ch]"
           >
             {title}
           </Heading>

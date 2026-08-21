@@ -78,14 +78,14 @@ export function HomeHero() {
         className="absolute inset-0 bg-gradient-to-r from-[color-mix(in_oklab,var(--palette-ink-950)_42%,transparent)] via-[color-mix(in_oklab,var(--palette-ink-950)_10%,transparent)] to-transparent"
       />
 
-      <Container className="relative pb-20 pt-36 md:pb-24">
+      <Container className="relative pb-[clamp(4rem,9vh,7rem)] pt-28">
         <div data-hero-follow style={{ "--index": 0 } as CSSProperties}>
           <Eyebrow rule className="text-primary/70">
             {hero.eyebrow}
           </Eyebrow>
         </div>
 
-        <Heading as="h1" size="hero" className="mt-8 max-w-5xl">
+        <Heading as="h1" size="hero" className="mt-7 max-w-[9.5ch]">
           {hero.lines.map((line, index) => (
             <span
               key={line}
@@ -100,7 +100,7 @@ export function HomeHero() {
         <p
           data-hero-follow
           style={{ "--index": 1 } as CSSProperties}
-          className="mt-10 max-w-lg text-lead font-light leading-relaxed text-primary/78"
+          className="mt-8 max-w-[34rem] text-lead font-light leading-relaxed text-primary/82"
         >
           {hero.lead}
         </p>
@@ -108,7 +108,7 @@ export function HomeHero() {
         <div
           data-hero-follow
           style={{ "--index": 2 } as CSSProperties}
-          className="mt-12 flex flex-wrap items-center gap-3"
+          className="mt-10 flex flex-wrap items-center gap-3"
         >
           <Magnetic>
             <Button href={hero.primaryAction.href}>

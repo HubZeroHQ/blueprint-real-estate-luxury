@@ -159,8 +159,8 @@ export function Header() {
       <div
         ref={barRef}
         className={cn(
-          "site-nav pointer-events-auto relative z-[var(--z-modal)] mx-auto mt-3 flex h-[4.75rem] items-center justify-between",
-          "w-[calc(100%-1.5rem)] max-w-[var(--container-width)] px-5 md:mt-5 md:w-[calc(100%-2.5rem)] md:px-7 lg:px-8"
+          "site-nav pointer-events-auto relative z-[var(--z-modal)] mx-auto mt-3 flex h-[4.5rem] items-center justify-between",
+          "w-[calc(100%-1.5rem)] max-w-[72rem] px-5 md:mt-5 md:w-[calc(100%-2.5rem)] md:px-7 lg:px-8"
         )}
       >
         <Link
@@ -171,7 +171,7 @@ export function Header() {
           <Wordmark
             height="1.08rem"
             className={cn(
-              "origin-left transition-transform duration-[var(--duration-normal)] ease-[var(--ease-standard)]",
+              "origin-left transition-transform duration-[var(--duration-fast)] ease-[var(--ease-entrance)]",
               settled ? "scale-[0.92]" : "scale-100"
             )}
           />
@@ -179,7 +179,7 @@ export function Header() {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-9 lg:flex xl:gap-11"
+          className="hidden items-center gap-7 lg:flex xl:gap-10"
         >
           {navigation.map((item) => {
             const active = isActivePath(pathname, item.href, {

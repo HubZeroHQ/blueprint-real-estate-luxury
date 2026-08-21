@@ -121,9 +121,9 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
 
       <Section surface="bone" spacing="tight">
         <Container>
-          <dl className="grid gap-x-10 gap-y-10 border-b border-line pb-14 sm:grid-cols-3 lg:grid-cols-6">
+          <dl className="grid gap-x-10 gap-y-10 border-b border-line pb-16 sm:grid-cols-3 lg:grid-cols-12">
             {facts.map((fact) => (
-              <div key={fact.label} className="flex flex-col gap-2">
+              <div key={fact.label} className="flex flex-col gap-2 lg:col-span-2">
                 <dt className="text-label uppercase text-muted">
                   {fact.label}
                 </dt>
@@ -135,8 +135,8 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
             ))}
           </dl>
 
-          <div className="mt-20 grid gap-16 lg:grid-cols-[1.15fr_1fr] lg:gap-24">
-            <Reveal>
+          <div className="mt-24 grid gap-20 lg:grid-cols-12 lg:gap-x-12">
+            <Reveal className="lg:col-span-6 lg:col-start-2">
               <Eyebrow rule>The residence</Eyebrow>
 
               <div className="mt-10 flex flex-col gap-6 text-body leading-relaxed text-secondary">
@@ -146,7 +146,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
               </div>
             </Reveal>
 
-            <Reveal>
+            <Reveal className="lg:col-span-4 lg:col-start-9 lg:pt-24">
               <Eyebrow rule>Of note</Eyebrow>
 
               <ul className="mt-10 flex flex-col">

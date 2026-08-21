@@ -51,9 +51,20 @@ export default function AdvisorsPage() {
 
       <Section surface="bone">
         <Container>
-          <ul className="grid gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-x-10 gap-y-24 sm:grid-cols-2 lg:grid-cols-12">
             {advisors.map((advisor, index) => (
-              <li key={advisor.slug}>
+              <li
+                key={advisor.slug}
+                className={
+                  index === 0
+                    ? "lg:col-span-4"
+                    : index === 1
+                      ? "lg:col-span-3 lg:col-start-6 lg:pt-28"
+                      : index === 2
+                        ? "lg:col-span-3 lg:col-start-10"
+                        : "lg:col-span-4 lg:col-start-4 lg:row-start-2"
+                }
+              >
                 <Reveal style={revealDelay(index)}>
                   <AdvisorCard advisor={advisor} headingLevel="h2" />
                 </Reveal>

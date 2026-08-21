@@ -51,6 +51,10 @@ export function ChapterSequence() {
           "[data-chapter-annotation]",
           stage
         );
+        const indexItems = gsap.utils.toArray<HTMLElement>(
+          "[data-chapter-index]",
+          stage
+        );
 
         if (images.length === 0 || annotations.length === 0) {
           return;
@@ -59,6 +63,8 @@ export function ChapterSequence() {
         gsap.set(images, { opacity: 0, scale: 1.045 });
         gsap.set(images[0], { opacity: 1 });
         gsap.set(annotations, { opacity: 0, y: 18 });
+        gsap.set(indexItems, { opacity: 0.38 });
+        gsap.set(indexItems[0], { opacity: 1, x: 10 });
 
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
@@ -88,6 +94,21 @@ export function ChapterSequence() {
           const position = 0.62 + index;
           const image = images[index];
           const previousImage = images[index - 1];
+          const previousIndexItem = indexItems[index - 1];
+
+          if (previousIndexItem) {
+            timeline.to(
+              previousIndexItem,
+              { opacity: 0.38, x: 0, duration: 0.25 },
+              position
+            );
+          }
+
+          timeline.to(
+            indexItems[index],
+            { opacity: 1, x: 10, duration: 0.25 },
+            position
+          );
 
           if (previousImage) {
             timeline.to(
@@ -207,46 +228,62 @@ export function ChapterSequence() {
           className="absolute inset-0 bg-gradient-to-b from-[color-mix(in_oklab,var(--palette-ink-950)_24%,transparent)] via-transparent to-[color-mix(in_oklab,var(--palette-ink-950)_66%,transparent)]"
         />
 
-        <Container className="relative flex h-full flex-col pb-10 pt-32">
-          <div ref={introRef} className="max-w-2xl">
-            <Eyebrow rule>{chapters.eyebrow}</Eyebrow>
-
-            <Heading as="h2" size="title" className="mt-7 max-w-xl">
-              {chapters.title}
-            </Heading>
+        <Container className="relative grid h-full grid-cols-[10rem_1fr] gap-12 pb-10 pt-32 xl:grid-cols-[13rem_1fr]">
+          <div className="flex flex-col justify-end border-r border-line pr-8">
+            <ol className="flex flex-col gap-7 pb-12">
+              {chapters.panels.map((panel) => (
+                <li
+                  key={panel.id}
+                  data-chapter-index
+                  className="editorial-index-link flex items-center text-label uppercase text-primary will-change-[transform,opacity]"
+                >
+                  {panel.title}
+                </li>
+              ))}
+            </ol>
           </div>
 
-          <ol className="relative mt-auto min-h-[17rem] max-w-2xl">
-            {chapters.panels.map((panel) => (
-              <li
-                key={panel.id}
-                data-chapter-annotation
-                className="absolute inset-x-0 bottom-0 opacity-0 will-change-[transform,opacity]"
-              >
-                <h3 className="text-label uppercase text-accent">
-                  {panel.title}
-                </h3>
+          <div className="flex min-w-0 flex-col">
+            <div ref={introRef} className="max-w-2xl">
+              <Eyebrow rule>{chapters.eyebrow}</Eyebrow>
 
-                <p className="mt-5 max-w-xl font-display text-[clamp(2.5rem,4.2vw,4.75rem)] font-light leading-[0.98] tracking-display text-primary">
-                  {panel.lead}
-                </p>
+              <Heading as="h2" size="title" className="mt-7 max-w-xl">
+                {chapters.title}
+              </Heading>
+            </div>
 
-                <p className="mt-6 max-w-lg text-body leading-relaxed text-secondary">
-                  {panel.body}
-                </p>
-              </li>
-            ))}
-          </ol>
+            <ol className="relative mt-auto min-h-[17rem] max-w-2xl">
+              {chapters.panels.map((panel) => (
+                <li
+                  key={panel.id}
+                  data-chapter-annotation
+                  className="absolute inset-x-0 bottom-0 opacity-0 will-change-[transform,opacity]"
+                >
+                  <h3 className="text-label uppercase text-accent">
+                    {panel.title}
+                  </h3>
 
-          <span
-            aria-hidden
-            className="mt-9 block h-px max-w-2xl bg-line-strong"
-          >
+                  <p className="mt-5 max-w-xl font-display text-[clamp(2.5rem,4.2vw,4.75rem)] font-light leading-[0.98] tracking-display text-primary">
+                    {panel.lead}
+                  </p>
+
+                  <p className="mt-6 max-w-lg text-body leading-relaxed text-secondary">
+                    {panel.body}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
             <span
-              ref={progressRef}
-              className="block h-full w-full origin-left scale-x-0 bg-accent"
-            />
-          </span>
+              aria-hidden
+              className="mt-9 block h-px max-w-2xl bg-line-strong"
+            >
+              <span
+                ref={progressRef}
+                className="block h-full w-full origin-left scale-x-0 bg-accent"
+              />
+            </span>
+          </div>
         </Container>
       </div>
 
@@ -260,10 +297,13 @@ export function ChapterSequence() {
             </Heading>
           </div>
 
-          <ol className="mt-16 grid gap-x-4 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-16 flex flex-col gap-20">
             {chapters.panels.map((panel) => (
-              <li key={panel.id}>
-                <div className="relative aspect-4/5 overflow-hidden bg-surface-sunken">
+              <li
+                key={panel.id}
+                className="grid gap-7 sm:grid-cols-[minmax(0,1.45fr)_minmax(14rem,0.55fr)] sm:items-end"
+              >
+                <div className="relative aspect-4/5 overflow-hidden bg-surface-sunken sm:aspect-16/10">
                   <Image
                     src={panel.image.src}
                     alt={panel.image.alt}
@@ -274,17 +314,19 @@ export function ChapterSequence() {
                   />
                 </div>
 
-                <h3 className="mt-6 text-label uppercase text-accent">
-                  {panel.title}
-                </h3>
+                <div className="pb-2">
+                  <h3 className="text-label uppercase text-accent">
+                    {panel.title}
+                  </h3>
 
-                <p className="mt-4 font-display text-subheading font-light leading-snug text-primary">
-                  {panel.lead}
-                </p>
+                  <p className="mt-4 font-display text-subheading font-light leading-snug text-primary">
+                    {panel.lead}
+                  </p>
 
-                <p className="mt-4 max-w-sm text-small leading-relaxed text-secondary">
-                  {panel.body}
-                </p>
+                  <p className="mt-4 max-w-sm text-small leading-relaxed text-secondary">
+                    {panel.body}
+                  </p>
+                </div>
               </li>
             ))}
           </ol>

@@ -5,6 +5,7 @@ import { Heading } from "@/components/ui/Heading";
 import { getAdvisor } from "@/content";
 import type { Article } from "@/types/content";
 import { formatDate } from "@/utils/format";
+import { cn } from "@/utils/cn";
 
 interface ArticleCardProps {
   article: Article;
@@ -28,12 +29,19 @@ export function ArticleCard({
 
   return (
     <article className="group">
-      <Link href={`/journal/${article.slug}`} className="block">
+      <Link
+        href={`/journal/${article.slug}`}
+        className={cn(
+          "block",
+          emphasis === "feature" &&
+            "lg:grid lg:grid-cols-[minmax(0,1.75fr)_minmax(18rem,0.65fr)] lg:items-end lg:gap-14"
+        )}
+      >
         <div
           className={
             emphasis === "feature"
-              ? "relative aspect-16/9 overflow-hidden bg-surface-sunken"
-              : "relative aspect-3/2 overflow-hidden bg-surface-sunken"
+              ? "editorial-media relative aspect-16/9 overflow-hidden bg-surface-sunken"
+              : "editorial-media relative aspect-3/2 overflow-hidden bg-surface-sunken"
           }
         >
           <Image
@@ -41,11 +49,16 @@ export function ArticleCard({
             alt={article.hero.alt}
             fill
             sizes={sizes}
-            className="object-cover transition-transform duration-[var(--duration-normal)] ease-[var(--ease-entrance)] group-hover:scale-[1.025]"
+            className="object-cover"
           />
         </div>
 
-        <div className="mt-6 flex flex-col gap-3">
+        <div
+          className={cn(
+            "mt-6 flex flex-col gap-3",
+            emphasis === "feature" && "lg:mb-4 lg:mt-0"
+          )}
+        >
           <div
             className="flex flex-wrap items-center gap-x-4 gap-y-1 text-label uppercase text-muted"
           >

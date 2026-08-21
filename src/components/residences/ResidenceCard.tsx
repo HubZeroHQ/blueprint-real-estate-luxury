@@ -46,7 +46,7 @@ export function ResidenceCard({
       <Link href={`/residences/${residence.slug}`} className="block">
         <div
           className={cn(
-            "relative overflow-hidden bg-surface-sunken",
+            "editorial-media relative overflow-hidden bg-surface-sunken",
             emphasis === "feature" ? "aspect-16/10" : "aspect-4/5"
           )}
         >
@@ -56,7 +56,7 @@ export function ResidenceCard({
             fill
             sizes={sizes}
             priority={priority}
-            className="object-cover transition-transform duration-[var(--duration-normal)] ease-[var(--ease-entrance)] group-hover:scale-[1.025]"
+            className="object-cover"
           />
         </div>
 

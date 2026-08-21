@@ -111,13 +111,10 @@ Cross-references between collections are plain slugs, which keeps the content ed
 
 ## Photography
 
-**The photographs are not in this repository yet.** This is the blueprint's one deferred item.
-
-[`PHOTOGRAPHY.md`](./PHOTOGRAPHY.md) is the authoritative manifest for all 61 images: the house style to prepend to every prompt, and for each image its exact destination path, aspect ratio, pixel dimensions, alt text and subject.
-
-Every path is already referenced from `src/content/`, so generating the files into `public/images/` completes the blueprint **with no code changes**. Delete `PHOTOGRAPHY.md` once the photography exists.
-
-Screenshots and release imagery are deferred with it, since every page composition depends on the photography.
+The complete 61-image Velora photography set is included in `public/images/`
+and mapped to its canonical content records. Responsive variants, focal
+points, alt text, and route usage are part of the checked-in Asset Contract
+implementation.
 
 ---
 

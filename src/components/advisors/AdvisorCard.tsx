@@ -23,13 +23,13 @@ export function AdvisorCard({
   return (
     <article className="group">
       <Link href={`/advisors/${advisor.slug}`} className="block">
-        <div className="relative aspect-4/5 overflow-hidden bg-surface-sunken">
+        <div className="editorial-media relative aspect-4/5 overflow-hidden bg-surface-sunken">
           <Image
             src={advisor.portrait.src}
             alt={advisor.portrait.alt}
             fill
             sizes={sizes}
-            className="object-cover transition-transform duration-[var(--duration-normal)] ease-[var(--ease-entrance)] group-hover:scale-[1.025]"
+            className="object-cover"
           />
         </div>
 

@@ -86,11 +86,24 @@ export default function HomePage() {
             </Button>
           </div>
 
-          <ul className="mt-20 grid gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-20 grid gap-x-10 gap-y-20 md:grid-cols-12">
             {available.map((residence, index) => (
-              <li key={residence.slug}>
+              <li
+                key={residence.slug}
+                className={
+                  index === 0
+                    ? "md:col-span-8"
+                    : index === 1
+                      ? "md:col-span-4 md:pt-28"
+                      : "md:col-span-5 md:col-start-7"
+                }
+              >
                 <Reveal style={revealDelay(index)}>
-                  <ResidenceCard residence={residence} />
+                  <ResidenceCard
+                    residence={residence}
+                    emphasis={index === 0 ? "feature" : "default"}
+                    sizes={index === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 42vw, 100vw"}
+                  />
                 </Reveal>
               </li>
             ))}
@@ -118,9 +131,9 @@ export default function HomePage() {
             </Button>
           </div>
 
-          <ul className="mt-20 grid gap-x-10 gap-y-20 lg:grid-cols-2">
+          <ul className="mt-20 grid gap-x-10 gap-y-20 lg:grid-cols-12 lg:items-start">
             {places.slice(0, 2).map((place, index) => (
-              <li key={place.slug}>
+              <li key={place.slug} className={index === 0 ? "lg:col-span-7" : "lg:col-span-5 lg:pt-36"}>
                 <Reveal style={revealDelay(index)}>
                   <NeighbourhoodCard
                     neighbourhood={place}

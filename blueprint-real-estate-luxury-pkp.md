@@ -4,7 +4,7 @@
 - **Demonstration brand:** Velora Properties
 - **Repository:** `https://github.com/HubZeroHQ/blueprint-real-estate-luxury.git`
 - **Package name:** `blueprint-real-estate-luxury`
-- **Version:** `1.0.0`
+- **Version:** `1.1.0`
 - **Blueprint Core:** `2.1.0`
 - **Blueprint Base:** `2.1.0`
 - **Status:** Engineering-complete reference blueprint; optimized production build verified
@@ -953,7 +953,7 @@ Provides an SSR-safe subscription to the system motion preference.
   - `npm run build`
 - The current optimized build passes all three checks.
 - There is no automated unit, integration, visual-regression, or end-to-end test suite configured.
-- The README still contains an obsolete photography-deferred section. The implementation contains all 61 images, and `PHOTOGRAPHY.md` has been removed.
+- The implementation contains all 61 images, `PHOTOGRAPHY.md` has been removed, and the README photography section describes the shipped asset set.
 - The demonstration domain, contact information, social links, and company details are fictional and must be replaced before real deployment.
 - `.hubzero` is Blueprint Core and must not be modified inside this project.
 

@@ -26,13 +26,13 @@ export function NeighbourhoodCard({
   return (
     <article className="group">
       <Link href={`/neighbourhoods/${neighbourhood.slug}`} className="block">
-        <div className="relative aspect-16/10 overflow-hidden bg-surface-sunken">
+        <div className="editorial-media relative aspect-16/10 overflow-hidden bg-surface-sunken">
           <Image
             src={neighbourhood.hero.src}
             alt={neighbourhood.hero.alt}
             fill
             sizes={sizes}
-            className="object-cover transition-transform duration-[var(--duration-normal)] ease-[var(--ease-entrance)] group-hover:scale-[1.025]"
+            className="object-cover"
           />
         </div>
 

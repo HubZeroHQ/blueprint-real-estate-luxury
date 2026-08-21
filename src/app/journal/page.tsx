@@ -63,9 +63,20 @@ export default function JournalPage() {
             />
           </Reveal>
 
-          <ul className="mt-24 grid gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-28 grid gap-x-10 gap-y-24 md:grid-cols-12">
             {rest.map((article, index) => (
-              <li key={article.slug}>
+              <li
+                key={article.slug}
+                className={
+                  index % 4 === 0
+                    ? "md:col-span-7"
+                    : index % 4 === 1
+                      ? "md:col-span-5 md:pt-24"
+                      : index % 4 === 2
+                        ? "md:col-span-4 md:col-start-2"
+                        : "md:col-span-6 md:col-start-7"
+                }
+              >
                 <Reveal style={revealDelay(index % 3)}>
                   <ArticleCard article={article} headingLevel="h2" />
                 </Reveal>

@@ -18,9 +18,12 @@ export function Testimonials() {
       <Container>
         <Eyebrow rule>In their words</Eyebrow>
 
-        <ul className="mt-16 grid gap-x-12 gap-y-16 lg:grid-cols-3">
+        <ul className="mt-16 grid gap-x-12 gap-y-16 lg:grid-cols-12">
           {testimonials.map((testimonial, index) => (
-            <li key={testimonial.id}>
+            <li
+              key={testimonial.id}
+              className={index === 0 ? "lg:col-span-5" : index === 1 ? "lg:col-span-4 lg:col-start-8 lg:pt-24" : "lg:col-span-5 lg:col-start-3 lg:row-start-2"}
+            >
               <Reveal style={revealDelay(index)} className="h-full">
                 <figure className="flex h-full flex-col gap-8 border-t border-line pt-8">
                   <blockquote className="font-display text-subheading font-light leading-snug text-primary">
