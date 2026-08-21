@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/design-language.css";
 
 /*
  * Tailwind theme bridge.
@@ -235,7 +236,7 @@ button {
 /*
  * Reveal choreography.
  *
- * Blueprint Base's Reveal primitive only reports state; the movement itself
+ * Blueprint Base's Reveal primitive marks content; the movement itself
  * is a Motion Language decision and belongs here. Each variant expresses one
  * idea — material settling into place — at a different scale:
  *
@@ -244,56 +245,47 @@ button {
  *   line            — a hairline is drawn from its origin
  *   fade            — used where movement would compete with adjacent motion
  *
- * `--reveal-delay` lets a parent stagger its children without any component
- * computing timing in JavaScript.
+ * `--reveal-range-offset` staggers children within the CSS view timeline.
  */
 [data-reveal] {
-  --reveal-delay: 0ms;
+  --reveal-range-offset: 0%;
 
-  transition-property: opacity, transform, clip-path;
-  transition-duration: var(--duration-slow);
-  transition-timing-function: var(--ease-entrance);
-  transition-delay: var(--reveal-delay);
-}
-
-[data-reveal][data-state="hidden"] {
-  opacity: 0;
-  transform: translate3d(0, 1.75rem, 0);
-}
-
-[data-reveal][data-state="visible"] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-[data-reveal][data-motion="fade"][data-state="hidden"] {
-  transform: none;
+  animation: velora-reveal-rise var(--duration-slow) var(--ease-entrance) both;
+  animation-timeline: view();
+  animation-range: entry var(--reveal-range-offset) entry calc(60% + var(--reveal-range-offset));
 }
 
 [data-reveal][data-motion="mask"] {
-  transition-duration: var(--duration-cinematic);
+  animation-name: velora-reveal-mask;
 }
 
-[data-reveal][data-motion="mask"][data-state="hidden"] {
-  opacity: 1;
-  transform: scale(1.06);
-  clip-path: inset(0 0 100% 0);
+[data-reveal][data-motion="fade"] {
+  animation-name: velora-reveal-fade;
 }
 
-[data-reveal][data-motion="mask"][data-state="visible"] {
-  transform: scale(1);
-  clip-path: inset(0 0 0 0);
-}
-
-[data-reveal][data-motion="line"][data-state="hidden"] {
-  opacity: 1;
-  transform: scaleX(0);
+[data-reveal][data-motion="line"] {
+  animation-name: velora-reveal-line;
   transform-origin: left center;
 }
 
-[data-reveal][data-motion="line"][data-state="visible"] {
-  transform: scaleX(1);
-  transform-origin: left center;
+@keyframes velora-reveal-rise {
+  from { opacity: 0; transform: translate3d(0, 1.75rem, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes velora-reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes velora-reveal-mask {
+  from { opacity: 1; transform: scale(1.06); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: scale(1); clip-path: inset(0); }
+}
+
+@keyframes velora-reveal-line {
+  from { opacity: 1; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
 }
 
 /*
@@ -305,14 +297,6 @@ button {
  * title, since every page hero is revealed this way. Where scripting is not
  * available there is nothing to reveal the content, so it starts revealed.
  */
-@media (scripting: none) {
-  [data-reveal][data-state="hidden"] {
-    opacity: 1;
-    transform: none;
-    clip-path: none;
-  }
-}
-
 /*
  * The opening frame.
  *

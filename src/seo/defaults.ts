@@ -9,7 +9,7 @@ export const seoDefaults = {
 
   url: site.url,
 
-  locale: site.editorial.openGraphLocale,
+  locale: site.ogLocale,
 
   type: "website",
 

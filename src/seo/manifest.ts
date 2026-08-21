@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: site.description,
     start_url: "/",
     display: "standalone",
-    lang: site.editorial.htmlLang,
+    lang: site.locale,
     /* The application opens on ink, the same as every route. */
     background_color: site.themeColor,
     theme_color: site.themeColor,

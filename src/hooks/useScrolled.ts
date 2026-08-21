@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+function subscribe(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true });
+
+  return () => window.removeEventListener("scroll", callback);
+}
 
 /**
  * Whether the page has scrolled past a threshold.
@@ -11,33 +17,9 @@ import { useEffect, useState } from "react";
  * through this one value.
  */
 export function useScrolled(threshold = 24): boolean {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    let frame = 0;
-
-    const read = () => {
-      frame = 0;
-      setScrolled(window.scrollY > threshold);
-    };
-
-    const onScroll = () => {
-      if (frame === 0) {
-        frame = window.requestAnimationFrame(read);
-      }
-    };
-
-    read();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-
-      if (frame !== 0) {
-        window.cancelAnimationFrame(frame);
-      }
-    };
-  }, [threshold]);
-
-  return scrolled;
+  return useSyncExternalStore(
+    subscribe,
+    () => window.scrollY > threshold,
+    () => false
+  );
 }

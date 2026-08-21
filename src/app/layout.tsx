@@ -46,7 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang={site.editorial.htmlLang}
+      lang={site.locale}
       className={`${cormorant.variable} ${jost.variable}`}
     >
       <head>

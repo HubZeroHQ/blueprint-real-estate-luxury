@@ -5,6 +5,8 @@
 - **Repository:** `https://github.com/HubZeroHQ/blueprint-real-estate-luxury.git`
 - **Package name:** `blueprint-real-estate-luxury`
 - **Version:** `1.0.0`
+- **Blueprint Core:** `2.1.0`
+- **Blueprint Base:** `2.1.0`
 - **Status:** Engineering-complete reference blueprint; optimized production build verified
 - **License:** MIT
 - **Architecture:** HubZero Focused Blueprint using the Real Estate architecture
@@ -46,7 +48,7 @@ The engineering approach addresses:
 
 The project is a modular Next.js application using:
 
-- Next.js 16.2.10
+- Next.js 16.3.2
 - React 19.2.4
 - TypeScript 5 in strict mode
 - Tailwind CSS 4
@@ -123,7 +125,7 @@ Client modules include:
 - Floating header and modal navigation.
 - Residence filtering.
 - Mail-client enquiry composition.
-- In-view reveal state.
+- CSS view-timeline reveal enhancement.
 - Count-up figures.
 - Homepage parallax.
 - Pinned chapter sequence.
@@ -131,7 +133,7 @@ Client modules include:
 - Error boundary.
 - Browser-state hooks.
 
-`AppProvider` and `ThemeProvider` are currently pass-through boundaries retained for compatibility with Blueprint Base and future application-level behavior.
+`AppProvider` remains a pass-through extension boundary. Base 2.1 removed the unused `ThemeProvider`; this blueprint does not require a theme system.
 
 ## Data Flow
 
@@ -943,7 +945,7 @@ Provides an SSR-safe subscription to the system motion preference.
 - Essential content must remain available with reduced motion and without scripting.
 - Avoid adding GSAP plugin registration outside `src/lib/gsap.ts`.
 - The enquiry form is not a backend integration. Replacing it with actual submission requires validation, spam protection, consent handling, failure states, delivery observability, and storage policy.
-- `AppProvider` and `ThemeProvider` are extension points but currently have no runtime responsibility.
+- `AppProvider` is an extension point with no current runtime responsibility; Base 2.1 removed the unused `ThemeProvider`.
 - Environment validation currently covers only `NODE_ENV`.
 - Verification scripts are:
   - `npm run lint`

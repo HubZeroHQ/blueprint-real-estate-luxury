@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { CSSProperties, KeyboardEvent, MouseEvent } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { Wordmark } from "@/components/brand/Wordmark";
 import { Button } from "@/components/ui/Button";
 import { useScrolled } from "@/hooks/useScrolled";
+import { useDismissible } from "@/hooks/useDismissible";
 import { useSurfaceUnderHeader } from "@/hooks/useSurfaceUnderHeader";
 import {
   navigation,
@@ -56,6 +57,7 @@ export function Header() {
   const settled = useScrolled(24);
   const barRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [band, setBand] = useState(42);
 
@@ -84,6 +86,13 @@ export function Header() {
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const openMenu = useCallback(() => setMenuOpen(true), []);
+
+  useDismissible({
+    open: menuOpen,
+    onDismiss: closeMenu,
+    restoreFocusTo: menuButtonRef,
+    closeOnEscape: false,
+  });
 
   /*
    * `menuOpen` is the drawer's open state, and the element is told what it is.
@@ -116,13 +125,6 @@ export function Header() {
    * the fact; a keydown handler routes the same gesture through the state
    * that owns the drawer, so there is one way in and one way out.
    */
-  const onMenuKeyDown = useCallback((event: KeyboardEvent<HTMLDialogElement>) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      setMenuOpen(false);
-    }
-  }, []);
-
   // A last line of sync, for any dismissal the browser performs on its own.
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -137,21 +139,6 @@ export function Header() {
 
     return () => dialog.removeEventListener("close", dismissed);
   }, []);
-
-  useEffect(() => {
-    if (!menuOpen) {
-      return;
-    }
-
-    const { style } = document.body;
-    const previous = style.overflow;
-
-    style.overflow = "hidden";
-
-    return () => {
-      style.overflow = previous;
-    };
-  }, [menuOpen]);
 
   // A navigation that stays open after taking the visitor somewhere else has
   // not finished the interaction. Following the click rather than the route
@@ -234,6 +221,7 @@ export function Header() {
         </nav>
 
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={menuOpen ? closeMenu : openMenu}
           aria-expanded={menuOpen}
@@ -247,7 +235,10 @@ export function Header() {
       <dialog
         ref={dialogRef}
         id="primary-menu"
-        onKeyDown={onMenuKeyDown}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeMenu();
+        }}
         data-menu
         data-surface="ink"
         aria-label="Menu"

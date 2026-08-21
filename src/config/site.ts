@@ -12,6 +12,8 @@
  * reserved for fictional use, and the Vellan Coast does not exist.
  */
 
+const locale = "en-GB";
+
 export const site = {
   name: "Velora Properties",
   shortName: "Velora",
@@ -22,6 +24,14 @@ export const site = {
     "Velora Properties designs, builds and represents a small number of coastal residences each year on the Vellan Coast.",
 
   url: "https://velora.properties",
+
+  /** The single editorial locale used by HTML, metadata, and formatters. */
+  locale,
+  /** Open Graph uses the underscored form of the same locale. */
+  ogLocale: locale.replace("-", "_"),
+
+  /** Authored date of the last meaningful content change (YYYY-MM-DD). */
+  contentUpdated: "2026-07-31",
 
   themeColor: "#121211",
   icon: "/favicon.ico",
@@ -55,9 +65,7 @@ export const site = {
    * See `src/utils/format.ts` for the formatters that consume them.
    */
   editorial: {
-    locale: "en-GB",
-    htmlLang: "en-GB",
-    openGraphLocale: "en_GB",
+    locale,
     currency: "GBP",
     /** Metric throughout: square metres for interiors, hectares for land. */
     measurement: "metric",

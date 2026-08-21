@@ -18,10 +18,9 @@ interface CreateMetadataOptions {
 /**
  * Composes page metadata from the site defaults.
  *
- * The title is returned as an absolute value rather than a plain string: the
- * root layout already declares a `%s | Velora Properties` template, and a
- * plain string would have it applied on top of the site name this function
- * has already added.
+ * HTML page titles pass through the root layout's title template, so this
+ * returns a bare page title. Open Graph and Twitter titles do not use that
+ * template and are composed in full here.
  */
 export function createMetadata({
   title,
@@ -33,7 +32,7 @@ export function createMetadata({
   type = "website",
   publishedTime,
 }: CreateMetadataOptions = {}): Metadata {
-  const pageTitle = title
+  const socialTitle = title
     ? `${title} | ${seoDefaults.siteName}`
     : seoDefaults.title;
 
@@ -46,9 +45,7 @@ export function createMetadata({
   const alt = imageAlt ?? title ?? seoDefaults.imageAlt;
 
   return {
-    title: {
-      absolute: pageTitle,
-    },
+    title: title ?? { absolute: seoDefaults.title },
 
     description: pageDescription,
 
@@ -63,7 +60,7 @@ export function createMetadata({
       locale: seoDefaults.locale,
       url,
       siteName: seoDefaults.siteName,
-      title: pageTitle,
+      title: socialTitle,
       description: pageDescription,
       publishedTime,
       images: [
@@ -76,7 +73,7 @@ export function createMetadata({
 
     twitter: {
       card: seoDefaults.twitterCard,
-      title: pageTitle,
+      title: socialTitle,
       description: pageDescription,
       images: [image],
     },

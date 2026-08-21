@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { advisors, articles, neighbourhoods, residences } from "@/content";
+import { site } from "@/config/site";
 import { residenceCollections } from "@/content/collections";
 import { seoDefaults } from "./defaults";
 
@@ -19,7 +20,7 @@ function url(path: string): string {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const contentUpdated = new Date(site.contentUpdated);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: url("/"), changeFrequency: "weekly", priority: 1 },
@@ -81,5 +82,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...neighbourhoodRoutes,
     ...advisorRoutes,
     ...articleRoutes,
-  ].map((entry) => ({ lastModified: now, ...entry }));
+  ].map((entry) => ({ lastModified: contentUpdated, ...entry }));
 }
